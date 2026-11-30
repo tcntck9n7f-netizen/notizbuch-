@@ -926,12 +926,15 @@ pagesEl.addEventListener('scroll',()=>{if(!gest||gest.type!=='pinch')onScroll()}
 const goNow=i=>{const pe=pageEls[Math.max(0,Math.min(pageEls.length-1,i))];if(pe){if(hz){pagesEl.scrollLeft=pe.wrap.offsetLeft;pagesEl.scrollTop=0}else pagesEl.scrollTop=pe.wrap.offsetTop-12;onScroll()}};
 const goTo=i=>{const pe=pageEls[Math.max(0,Math.min(pageEls.length-1,i))];if(pe)pagesEl.scrollTo(hz?{left:pe.wrap.offsetLeft,top:0,behavior:'smooth'}:{top:pe.wrap.offsetTop-18,behavior:'smooth'})};
 $('#prevP').onclick=()=>goTo(curIdx-1);$('#nextP').onclick=()=>goTo(curIdx+1);$('#cntT').onclick=()=>overview(false);
+const pageX0=i=>hz&&pageEls[i]?pageEls[i].wrap.offsetLeft:0;
+const clampX=(i,x)=>{if(!hz||!pageEls[i])return x;const w=pageEls[i].wrap,a=w.offsetLeft;return Math.max(a,Math.min(a+Math.max(0,w.offsetWidth-pagesEl.clientWidth),x))};
 const clampZ=z=>Math.max(.5,Math.min(3,z));
 function zoomTo(z,mx,my){
   const z0=zoom;z=clampZ(z);if(Math.abs(z-z0)<.001)return;const r=z/z0;
   if(mx==null){mx=pagesEl.clientWidth/2;my=pagesEl.clientHeight/2}
-  const px=pagesEl.scrollLeft+mx,py=pagesEl.scrollTop+my;setZoomCss(z);pagesEl.scrollLeft=px*r-mx;pagesEl.scrollTop=py*r-my;
-  clearTimeout(zT);zT=setTimeout(layout,150);
+  const pi=curIdx,px=pagesEl.scrollLeft+mx-pageX0(pi),py=pagesEl.scrollTop+my;setZoomCss(z);
+  pagesEl.scrollLeft=hz&&z<=1.05?pageX0(pi):clampX(pi,pageX0(pi)+px*r-mx);pagesEl.scrollTop=py*r-my;curIdx=pi;
+  clearTimeout(zT);zT=setTimeout(()=>{if(hz&&zoom<=1.05)curIdx=pi;layout()},150);
 }
 $('#zIn').onclick=()=>zoomTo(zoom*1.25);$('#zOut').onclick=()=>zoomTo(zoom/1.25);$('#zl').onclick=()=>zoomTo(1);
 pagesEl.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=pagesEl.getBoundingClientRect();zoomTo(zoom*Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -1461,7 +1464,7 @@ function cancelGesture(){const g=gest;if(!g)return;gest=null;for(const id of tp.
   pagesEl.scrollTop=g.st;pagesEl.scrollLeft=g.sl;if(hz)pagesEl.classList.remove('nosnap')}
 function beginGesture(e){
   if(tp.size>=2){const [a,b]=[...tp.entries()],r=pagesEl.getBoundingClientRect(),mx=(a[1].x+b[1].x)/2-r.left,my=(a[1].y+b[1].y)/2-r.top;
-    gest={type:'pinch',ids:[a[0],b[0]],d0:Math.hypot(a[1].x-b[1].x,a[1].y-b[1].y)||1,z0:zoom,px:pagesEl.scrollLeft+mx,py:pagesEl.scrollTop+my,sl:pagesEl.scrollLeft}}
+    gest={type:'pinch',ids:[a[0],b[0]],d0:Math.hypot(a[1].x-b[1].x,a[1].y-b[1].y)||1,z0:zoom,pi:curIdx,px:pagesEl.scrollLeft+mx-pageX0(curIdx),py:pagesEl.scrollTop+my,sl:pagesEl.scrollLeft}}
   else gest={type:'pan',id:e.pointerId,x:e.clientX,y:e.clientY,st:pagesEl.scrollTop,sl:pagesEl.scrollLeft};
   gest.st=gest.st??pagesEl.scrollTop;gest.touch=e.pointerType==='touch';gest.i0=curIdx;if(hz)pagesEl.classList.add('nosnap');
 }
@@ -1521,7 +1524,7 @@ pagesEl.addEventListener(MOVE_EV,e=>{
     else if(gest.type==='pinch'&&gest.ids.includes(e.pointerId)){
       const A=tp.get(gest.ids[0]),B=tp.get(gest.ids[1]);if(!A||!B)return;
       const r=pagesEl.getBoundingClientRect(),z=clampZ(gest.z0*Math.hypot(A.x-B.x,A.y-B.y)/gest.d0),k=z/gest.z0;
-      setZoomCss(z);pagesEl.scrollLeft=gest.px*k-((A.x+B.x)/2-r.left);pagesEl.scrollTop=gest.py*k-((A.y+B.y)/2-r.top);
+      setZoomCss(z);pagesEl.scrollLeft=clampX(gest.pi,pageX0(gest.pi)+gest.px*k-((A.x+B.x)/2-r.left));pagesEl.scrollTop=gest.py*k-((A.y+B.y)/2-r.top);
     }
     return;
   }
@@ -1567,7 +1570,7 @@ function endPtr(e){
   if(instRot&&instRot.ids.includes(e.pointerId)){instRot=null;return}
   if(instDrag&&instDrag.id===e.pointerId){instDrag=null;return}
   if(gest){
-    if(gest.type==='pinch'&&gest.ids.includes(e.pointerId)){const g=gest;gest=null;layout();if(hz)hzSettle(g)}
+    if(gest.type==='pinch'&&gest.ids.includes(e.pointerId)){const g=gest;gest=null;if(hz&&zoom<=1.05)curIdx=g.pi;layout();if(hz)hzSettle({i0:curIdx})}
     else if(gest.type==='pan'&&gest.id===e.pointerId){const g=gest;gest=null;if(hz)hzSettle(g)}
     return;
   }
