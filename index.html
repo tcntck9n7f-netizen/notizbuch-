@@ -129,7 +129,7 @@ svg{width:21px;height:21px;display:block;flex:none}
 .gt tbody th{left:0;top:auto;padding:0 6px}
 .gt .corner{left:0;z-index:2}
 .gt td{min-width:90px;max-width:180px;height:38px;padding:0 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell;position:relative;-webkit-user-select:none;user-select:none}
-.gt td.h1{font-weight:700;background:var(--hov)}.gt td.n{text-align:right}.gt td.er{color:#e5484d;font-weight:500}
+.gt td.h1{font-weight:700;background:var(--hov)}.gt td.ans{background:#fff3c4;color:#2a2520}.gt td.ok{background:#e3f5e8;color:#14532d}.gt td.bad{background:#fbe4e2;color:#7f1d1d}.gt td.ok::after{content:'✓';position:absolute;left:4px;top:2px;font-size:11px;font-weight:800;color:#1f9d55}.gt td.bad::after{content:'✗';position:absolute;left:4px;top:2px;font-size:11px;font-weight:800;color:#d9372b}.lrn{padding:0 0 6px}.tb.pr{background:var(--acc);color:light-dark(#fff,#15171c)}.tph{margin:18px 0 10px;font-size:13px;font-weight:600;color:var(--mut);text-transform:none}.tph:first-of-type{margin-top:4px}.bdg{display:inline-block;font-size:11px;font-weight:700;color:#1f7a44;background:#e3f5e8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}.gt td.n{text-align:right}.gt td.er{color:#e5484d;font-weight:500}
 .gt td.sel{background:var(--acc2)}
 .gt td.cur{box-shadow:inset 0 0 0 2px var(--acc);background:var(--panel)}
 .gt td.ft{box-shadow:inset 0 0 0 1px var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
@@ -144,7 +144,7 @@ svg{width:21px;height:21px;display:block;flex:none}
 .mini{background:#fffdf8;border-radius:4px;box-shadow:0 0 0 1px var(--line);padding:4px;height:92px;overflow:hidden}
 .mini table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;color:#2a2520}
 .mini td{border:1px solid #e6dfd1;height:16px;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini td.n{text-align:right}.mini td.b{font-weight:700;background:#f3eee3}
+.mini td.n{text-align:right}.mini td.a{background:#fff3c4}.mini td.b{font-weight:700;background:#f3eee3}
 #toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-90px);background:color-mix(in srgb,var(--ink) 92%,transparent);color:var(--bg);padding:9px 16px;border-radius:18px;font-weight:500;font-size:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:6;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{transform:translate(-50%,0)}
 .segc{display:inline-flex;background:var(--hov);border-radius:10px;padding:2px;margin-bottom:12px}.segc button{height:32px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--mut)}.segc .on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.1)}
@@ -331,11 +331,13 @@ const tp=new Map();
 /* ---------- storage ---------- */
 const encI=s=>isInk(s)?{t:s.t,c:s.c,w:+(+s.w).toFixed(2),d:s.pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)+','+Math.round(q[2]*9)).join(';')}:{...s};
 const enc=p=>{const o={paper:p.paper,u:p.u,s:p.s.map(encI)};if(p.bg)o.bg=p.bg;if(p.ptxt)o.ptxt=p.ptxt;if(p.mark)o.mark=true;return o};
+function decChk(s){const chk={},res={};if(s.chk&&typeof s.chk==='object')for(const k in s.chk){const c=s.chk[k];if(!/^[A-Z]\d{1,3}$/.test(k)||!c||typeof c!=='object')continue;const o={};for(const f of['f','p','h'])if(typeof c[f]==='string')o[f]=c[f].slice(0,400);if(c.o)o.o=true;chk[k]=o}
+  if(s.res&&typeof s.res==='object')for(const k in s.res)if(chk[k])res[k]=!!s.res[k];return{chk,res}}
 function decI(s){
   if(!s||typeof s!=='object')return null;
   if(s.t==='text')return{t:'text',x:+s.x||0,y:+s.y||0,txt:String(s.txt||'').slice(0,5000),sz:Math.max(8,Math.min(400,+s.sz||38)),c:okCol(s.c)?s.c:'#14171c',f:FONTS[s.f]?s.f:'sans',seed:(+s.seed>>>0)||1};
   if(s.t==='tbl'){const cells={};if(s.cells&&typeof s.cells==='object')for(const k in s.cells)if(/^[A-Z]\d{1,3}$/.test(k)&&typeof s.cells[k]==='string')cells[k]=s.cells[k].slice(0,500);
-    return{t:'tbl',id:okId(s.id)?s.id:rid(),x:+s.x||0,y:+s.y||0,cols:Math.max(1,Math.min(26,s.cols|0||4)),rows:Math.max(1,Math.min(100,s.rows|0||8)),cw:Math.max(10,+s.cw||150),rh:Math.max(6,+s.rh||46),sz:Math.max(4,+s.sz||24),f:FONTS[s.f]?s.f:'sans',hd:s.hd!==false,h1:!!s.h1,seed:(+s.seed>>>0)||1,cells}}
+    return{t:'tbl',id:okId(s.id)?s.id:rid(),x:+s.x||0,y:+s.y||0,cols:Math.max(1,Math.min(26,s.cols|0||4)),rows:Math.max(1,Math.min(100,s.rows|0||8)),cw:Math.max(10,+s.cw||150),rh:Math.max(6,+s.rh||46),sz:Math.max(4,+s.sz||24),f:FONTS[s.f]?s.f:'sans',hd:s.hd!==false,h1:!!s.h1,seed:(+s.seed>>>0)||1,cells,...decChk(s)}}
   if(s.t==='chart'){const nm=(v,d)=>v!==null&&v!==''&&v!==undefined&&Number.isFinite(+v)?+v:d;const f=(Array.isArray(s.fns)?s.fns:[]).slice(0,3).map(v=>String(v||'').slice(0,160));while(f.length<3)f.push('');
     return{t:'chart',x:+s.x||0,y:+s.y||0,w:Math.max(40,+s.w||560),h:Math.max(30,+s.h||400),mode:s.mode==='tbl'?'tbl':'fn',fns:f,xmin:nm(s.xmin,-5),xmax:nm(s.xmax,5),ymin:nm(s.ymin,null),ymax:nm(s.ymax,null),tid:okId(s.tid)?s.tid:'',xc:Math.max(0,Math.min(25,s.xc|0)),ycs:(Array.isArray(s.ycs)?s.ycs:[1]).map(n=>n|0).filter(n=>n>=0&&n<26).slice(0,4),kind:['line','dots','bar'].includes(s.kind)?s.kind:'line'}}
   if(s.t==='audio')return okSrc(s.src)?{t:'audio',src:s.src,x:+s.x||0,y:+s.y||0,w:Math.max(20,+s.w||230),h:Math.max(10,+s.h||64),dur:Math.max(0,+s.dur||0)}:null;
@@ -426,7 +428,7 @@ function parse(toks){
     throw ERR('#WERT!')};
   const e=E();if(i<ts.length)throw ERR('#WERT!');return e;
 }
-const AL={SUMME:'SUM',MITTELWERT:'AVERAGE',ANZAHL:'COUNT',PRODUKT:'PRODUCT',WURZEL:'SQRT',RUNDEN:'ROUND',ABRUNDEN:'ROUNDDOWN',AUFRUNDEN:'ROUNDUP',GANZZAHL:'INT',REST:'MOD',POTENZ:'POWER',ARCSIN:'ASIN',ARCCOS:'ACOS',ARCTAN:'ATAN','FAKULTÄT':'FACT',FAKULTAET:'FACT',GRAD:'DEGREES',BOGENMASS:'RADIANS',WENN:'IF',UND:'AND',ODER:'OR',SUMMENPRODUKT:'SUMPRODUCT',STABW:'STDEV','STABW.S':'STDEV','STDEV.S':'STDEV'};
+const AL={SUMME:'SUM',MITTELWERT:'AVERAGE',ANZAHL:'COUNT',PRODUKT:'PRODUCT',WURZEL:'SQRT',RUNDEN:'ROUND',ABRUNDEN:'ROUNDDOWN',AUFRUNDEN:'ROUNDUP',GANZZAHL:'INT',REST:'MOD',POTENZ:'POWER',ARCSIN:'ASIN',ARCCOS:'ACOS',ARCTAN:'ATAN','FAKULTÄT':'FACT',FAKULTAET:'FACT',GRAD:'DEGREES',BOGENMASS:'RADIANS',WENN:'IF',UND:'AND',ODER:'OR',SUMMENPRODUKT:'SUMPRODUCT',ANZAHL2:'COUNTA',WERTBEI:'EVALAT',STABW:'STDEV','STABW.S':'STDEV','STDEV.S':'STDEV'};
 function fmtV(v){
   if(v===null||v===undefined)return'';if(isErr(v))return v.e;if(typeof v==='boolean')return v?'WAHR':'FALSCH';
   if(typeof v==='number'){if(!isFinite(v))return'#ZAHL!';if(Math.abs(v)<1e-12)v=0;const a=Math.abs(v);if(a&&(a>=1e12||a<1e-6))return v.toExponential(4).replace('.',',');return(+v.toPrecision(12)).toLocaleString('de-DE',{maximumFractionDigits:10})}
@@ -490,6 +492,8 @@ function evalTable(tb){
       case'IF':{if(!a.length)throw ERR('#WERT!');return tr(sc(ev(a[0])))?(a[1]?sc(ev(a[1])):true):(a[2]?sc(ev(a[2])):false)}
       case'SUMPRODUCT':{if(a.length<2||a.some(x=>x.k!=='rng'))throw ERR('#WERT!');const q=a[0],h=q.r1-q.r0,w=q.c1-q.c0;if(a.some(x=>x.r1-x.r0!==h||x.c1-x.c0!==w))throw ERR('#WERT!');let su=0;for(let i=0;i<=h;i++)for(let j=0;j<=w;j++){let pr=1;for(const x of a){const v=cell(x.r0+i,x.c0+j);if(isErr(v))throw v;pr*=typeof v==='number'?v:0}su+=pr}return su}
       case'STDEV':{const v=flat(a);if(v.length<2)throw ERR('#DIV/0!');const m=v.reduce((t,x)=>t+x,0)/v.length;return Math.sqrt(v.reduce((t,x)=>t+(x-m)**2,0)/(v.length-1))}
+      case'COUNTA':{let n=0;for(const x of a){if(x.k==='rng'){for(let rr=x.r0;rr<=x.r1;rr++)for(let cc=x.c0;cc<=x.c1;cc++){const v=cell(rr,cc);if(v!==null&&v!=='')n++}}else{const v=sc(ev(x));if(v!==null&&v!=='')n++}}return n}
+      case'EVALAT':{if(a.length<2)throw ERR('#WERT!');const t=sc(ev(a[0])),xv=num(sc(ev(a[1])));const f=fnOf(String(t??''));if(!f)throw ERR('#WERT!');const y=f(xv);if(!Number.isFinite(y))throw ERR('#ZAHL!');return y}
       case'AND':return a.every(x=>tr(sc(ev(x))));case'OR':return a.some(x=>tr(sc(ev(x))));
     }
     throw ERR('#NAME?');
@@ -512,6 +516,16 @@ function evalTable(tb){
   }
   for(const k in tb.cells){const c=k.charCodeAt(0)-65,r=+k.slice(1)-1;if(r<tb.rows&&c<tb.cols)cell(r,c)}
   vcache.set(tb,memo);return memo;
+}
+function expectedVals(tb){const cells={...tb.cells};for(const k in tb.chk||{}){const c=tb.chk[k];if(c.f)cells[k]=c.f}return evalTable({rows:tb.rows,cols:tb.cols,cells})}
+function predOk(tb,p){const cells={...tb.cells};cells[ckey(tb.rows,0)]='='+p.replace(/^\?/,'');const v=evalTable({rows:tb.rows+1,cols:Math.max(1,tb.cols),cells})[ckey(tb.rows,0)];return v===true||(typeof v==='number'&&v!==0)}
+function checkTable(tb){
+  const exp=expectedVals(tb),usr=evalTable(tb),res={};let ok=0,n=0,open=0,total=0;
+  for(const k in tb.chk||{}){const c=tb.chk[k],e=exp[k],need=c.p?true:(e!==null&&e!==undefined&&e!==''&&!isErr(e));if(!need)continue;total++;
+    const raw=tb.cells[k];if(raw==null||String(raw).trim()===''){if(c.o)total--;else open++;continue}n++;let good=false;const u=usr[k];
+    if(c.p)good=predOk(tb,c.p);else if(typeof e==='number'&&typeof u==='number')good=Math.abs(u-e)<=Math.max(.0051,Math.abs(e)*.001);else if(typeof e==='string')good=String(u??'').trim().toLowerCase()===e.trim().toLowerCase();
+    res[k]=good;if(good)ok++}
+  return{res,ok,n,open,total};
 }
 function shiftF(s,dr,dc){
   if(!s||s[0]!=='=')return s;let t;try{t=lex(s.slice(1))}catch(e){return s}
@@ -620,6 +634,7 @@ function drawTable(x,tb){
   if(tb.hd){x.fillStyle='#f5f6f8';x.fillRect(0,0,w,hh);x.fillRect(0,0,hw,h);x.fillStyle='#8a9099';x.font=`600 ${tb.rh*.32}px system-ui, -apple-system, sans-serif`;x.textAlign='center';x.textBaseline='middle';
     for(let c=0;c<tb.cols;c++)x.fillText(CN(c),hw+c*tb.cw+tb.cw/2,hh/2);for(let r=0;r<tb.rows;r++)x.fillText(String(r+1),hw/2,hh+r*tb.rh+tb.rh/2)}
   if(tb.h1){x.fillStyle='#f3eee3';x.fillRect(hw,hh,tb.cols*tb.cw,tb.rh)}
+  for(const k in tb.chk||{}){const c=k.charCodeAt(0)-65,r=+k.slice(1)-1;if(c>=tb.cols||r>=tb.rows)continue;const rs=tb.res&&k in tb.res?tb.res[k]:null;x.fillStyle=rs===true?'#e3f5e8':rs===false?'#fbe4e2':'#fff3c4';x.fillRect(hw+c*tb.cw,hh+r*tb.rh,tb.cw,tb.rh)}
   x.strokeStyle='#d3d8de';x.lineWidth=Math.max(.8,tb.rh*.022);x.beginPath();
   for(let c=0;c<=tb.cols;c++){x.moveTo(hw+c*tb.cw,0);x.lineTo(hw+c*tb.cw,h)}for(let r=0;r<=tb.rows;r++){x.moveTo(0,hh+r*tb.rh);x.lineTo(w,hh+r*tb.rh)}
   if(tb.hd){x.moveTo(0,0);x.lineTo(w,0);x.moveTo(0,0);x.lineTo(0,h)}x.stroke();
@@ -628,6 +643,7 @@ function drawTable(x,tb){
     const t=fmtV(val),cx=hw+c*tb.cw,cy=hh+r*tb.rh;x.save();x.beginPath();x.rect(cx,cy,tb.cw,tb.rh);x.clip();
     x.fillStyle=isErr(val)?'#d9372b':'#14171c';x.font=r===0&&tb.h1?fontOf(tb.f,tb.sz).replace(/^\d+/,'700'):fontOf(tb.f,tb.sz);const tw=x.measureText(t).width;
     handLine(x,t,tb.f,tb.sz,(tb.seed||1)+r*31+c*7,typeof val==='number'?cx+tb.cw-pad-tw:cx+pad,cy+(tb.rh-fs)/2,0);x.restore()}
+  for(const k in tb.res||{}){const c=k.charCodeAt(0)-65,r=+k.slice(1)-1;if(c>=tb.cols||r>=tb.rows)continue;x.save();x.font=`800 ${tb.rh*.42}px system-ui,-apple-system,sans-serif`;x.textAlign='left';x.textBaseline='top';x.fillStyle=tb.res[k]?'#1f9d55':'#d9372b';x.fillText(tb.res[k]?'✓':'✗',hw+c*tb.cw+tb.cw*.04,hh+r*tb.rh+tb.rh*.06);x.restore()}
 }
 function bbox(it){
   if(it.t==='tbl'){const d=tdims(it);return[it.x,it.y,it.x+d.w,it.y+d.h]}
@@ -896,7 +912,38 @@ function tplList(){
   const rg=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
   const fill=(c,st,vals)=>{const o={};vals.forEach((v,i)=>o[c+(st+i)]=String(v));return o};
   const rowsF=(c,st,n,f)=>{const o={};for(let i=0;i<n;i++)o[c+(st+i)]=f(st+i);return o};
-  return[
+  const C=(f,h)=>({f,h}),P=(p,f,h)=>({p,f,h});
+  const rowsC=(col,st,n,f,h)=>{const o={};for(let i=0;i<n;i++)o[col+(st+i)]={f:f(st+i),h};return o};
+  const learn=[
+    {name:'Dreisatz',desc:'Werte eintragen, Ergebnis selbst rechnen, prüfen. Auch umgekehrt proportional',cols:2,rows:7,cw:330,h1:true,cells:{A1:'Dreisatz',A2:'Menge 1',A3:'Wert 1 (z. B. Preis)',A4:'Menge 2',A5:'Umgekehrt proportional? (ja/nein)',B5:'nein',A7:'Gesucht: Wert 2'},chk:{B7:C('=WENN(B5="ja";B3*B2/B4;B3/B2*B4)','Rechne erst auf eine Einheit um. Bei „ja“ gilt: je mehr, desto weniger.')}},
+    {name:'Prozentrechnung',desc:'Prozentwert, Grundwert oder Prozentsatz – du rechnest, die App prüft',cols:2,rows:14,cw:330,h1:true,cells:{A1:'Prozentwert gesucht',A2:'Grundwert G',A3:'Prozentsatz p (%)',A4:'Prozentwert W = ?',A6:'Grundwert gesucht',A7:'Prozentwert W',A8:'Prozentsatz p (%)',A9:'Grundwert G = ?',A11:'Prozentsatz gesucht',A12:'Prozentwert W',A13:'Grundwert G',A14:'Prozentsatz p = ? (%)'},
+      chk:{B4:C('=B2*B3/100','Wie viel ist 1 % vom Grundwert? Und dann p Prozent davon?'),B9:C('=B7*100/B8','Wenn W genau p % sind – wie viel ist dann 1 %? Und 100 %?'),B14:C('=B12/B13*100','Welcher Anteil von G ist W? Als Prozentzahl mal 100.')}},
+    {name:'Zinsrechnung',desc:'Zinsen für Tage (360-Tage-Jahr) und Zinseszins',cols:2,rows:11,cw:330,h1:true,cells:{A1:'Zinsen für Tage',A2:'Kapital K (€)',A3:'Zinssatz p (%)',A4:'Tage t',A5:'Zinsen Z = ? (€)',A7:'Zinseszins',A8:'Startkapital (€)',A9:'Zinssatz p (%)',A10:'Jahre n',A11:'Endkapital = ? (€)'},
+      chk:{B5:C('=B2*B3*B4/(100*360)','Erst die Zinsen für ein ganzes Jahr, dann davon den Anteil t/360.'),B11:C('=B8*(1+B9/100)^B10','Jedes Jahr wächst das Kapital um den Faktor (1 + p/100) – und das n-mal.')}},
+    {name:'Verteilungsrechnung',desc:'Gesamtbetrag nach Anteilen verteilen (Watt, Einlagen, Tipps …). Brüche als =1/2 eintragen',cols:3,rows:11,cw:230,cells:{A1:'Gesamtbetrag',A3:'Name',B3:'Anteile',C3:'Betrag (€)',A11:'Wert eines Anteils'},
+      chk:{...rowsC('C',4,6,r=>`=WENN(B${r}="";"";B${r}/SUMME(B$4:B$9)*$B$1)`,'Zähle alle Anteile zusammen: Wie viel ist ein Anteil wert? Dann mal die Anteile dieser Person.'),C11:C('=B1/SUMME(B4:B9)','Gesamtbetrag geteilt durch die Summe aller Anteile.')}},
+    {name:'Gewinnverteilung OHG',desc:'Vorab, Zinsen auf die Einlage, Rest nach Köpfen oder Kapital',cols:6,rows:10,cw:145,cells:{A1:'Gewinn',A2:'Zins %',B2:'4',A3:'Rest nach',B3:'Köpfe',C3:'(Köpfe/Kapital)',A5:'Gesellschafter',B5:'Einlage',C5:'Vorab',D5:'Zinsen',E5:'Rest',F5:'Gesamt',A10:'Summe'},
+      chk:{...rowsC('D',6,4,r=>`=WENN(A${r}="";"";B${r}*$B$2/100)`,'Jeder bekommt zuerst Zinsen auf seine Einlage.'),
+        ...rowsC('E',6,4,r=>`=WENN(A${r}="";"";WENN($B$3="Kapital";($B$1-SUMME($C$6:$C$9)-SUMME($D$6:$D$9))*B${r}/SUMME($B$6:$B$9);($B$1-SUMME($C$6:$C$9)-SUMME($D$6:$D$9))/ANZAHL2($A$6:$A$9)))`,'Vom Gewinn erst alle Vorab-Beträge und alle Zinsen abziehen. Der Rest wird nach Köpfen gleich oder nach Kapital im Verhältnis der Einlagen verteilt.'),
+        ...rowsC('F',6,4,r=>`=WENN(A${r}="";"";C${r}+D${r}+E${r})`,'Alles zusammen, was diese Person bekommt.'),F10:C('=SUMME(F6:F9)','Zur Kontrolle: Die Summe muss den Gewinn ergeben.')}},
+    {name:'Gleichung prüfen',desc:'Gleichung eintragen (z. B. 3x + 5 und 20), selbst lösen – die App setzt deine Lösung ein',cols:2,rows:5,cw:330,h1:true,cells:{A1:'Linke Seite (mit x)',A2:'Rechte Seite',A4:'Deine Lösung x =',A5:'Zweite Lösung (falls es eine gibt)'},
+      chk:{B4:P('?ABS(WERTBEI(B1;B4)-WERTBEI(B2;B4))<0,005*(1+ABS(WERTBEI(B1;B4)))','','Bring alles mit x auf eine Seite und die Zahlen auf die andere. Probe: einsetzen, links = rechts?'),B5:{...P('?ABS(WERTBEI(B1;B5)-WERTBEI(B2;B5))<0,005*(1+ABS(WERTBEI(B1;B5)))','','Nur bei quadratischen oder höheren Gleichungen.'),o:true}}},
+    {name:'Quadratische Gleichung',desc:'ax² + bx + c = 0: Diskriminante, Anzahl Lösungen, x₁ und x₂',cols:2,rows:9,cw:330,h1:true,cells:{A1:'ax² + bx + c = 0',A2:'a',A3:'b',A4:'c',A6:'Diskriminante D',A7:'Anzahl Lösungen',A8:'x₁',A9:'x₂'},
+      chk:{B6:C('=B3^2-4*B2*B4','D = b² − 4·a·c'),B7:C('=WENN(B3^2-4*B2*B4>0;2;WENN(B3^2-4*B2*B4=0;1;0))','D > 0: zwei · D = 0: eine · D < 0: keine Lösung'),
+        B8:P('?ABS(B2*B8^2+B3*B8+B4)<0,01*(1+ABS(B3*B8)+ABS(B4)+ABS(B2*B8^2))','=(-B3+WURZEL(B3^2-4*B2*B4))/(2*B2)','Mitternachtsformel – oder p-q-Formel, wenn du vorher durch a teilst.'),
+        B9:P('?ABS(B2*B9^2+B3*B9+B4)<0,01*(1+ABS(B3*B9)+ABS(B4)+ABS(B2*B9^2))','=(-B3-WURZEL(B3^2-4*B2*B4))/(2*B2)','Die zweite Lösung mit dem anderen Vorzeichen vor der Wurzel.')}},
+    {name:'Gerade durch 2 Punkte',desc:'Steigung m und y-Achsenabschnitt b aus zwei Punkten',cols:3,rows:6,cw:230,h1:true,cells:{B1:'x',C1:'y',A2:'Punkt P',A3:'Punkt Q',A5:'Steigung m',A6:'Achsenabschnitt b'},
+      chk:{B5:C('=(C3-C2)/(B3-B2)','Wie viel ändert sich y, wenn x sich ändert? Δy durch Δx.'),B6:C('=C2-(C3-C2)/(B3-B2)*B2','Setz einen Punkt und m in y = m·x + b ein und stell nach b um.')}},
+    {name:'Flächen & Umfang',desc:'Rechteck, Kreis, Dreieck, Trapez',cols:2,rows:21,cw:330,h1:true,cells:{A1:'Rechteck',A2:'Länge a',A3:'Breite b',A4:'Fläche A = ?',A5:'Umfang U = ?',A7:'Kreis',A8:'Radius r',A9:'Fläche A = ?',A10:'Umfang U = ?',A12:'Dreieck',A13:'Grundseite g',A14:'Höhe h',A15:'Fläche A = ?',A17:'Trapez',A18:'Seite a',A19:'Seite c (parallel zu a)',A20:'Höhe h',A21:'Fläche A = ?'},
+      chk:{B4:C('=B2*B3','Wie viele Einheitsquadrate passen hinein?'),B5:C('=2*(B2+B3)','Einmal außen herum.'),B9:C('=PI()*B8^2','Kreisfläche hängt von r² ab.'),B10:C('=2*PI()*B8','Umfang hängt vom Durchmesser ab.'),B15:C('=B13*B14/2','Ein Dreieck ist ein halbes Parallelogramm.'),B21:C('=(B18+B19)/2*B20','Mittelwert der parallelen Seiten mal Höhe.')}},
+    {name:'Satz des Pythagoras',desc:'Hypotenuse oder Kathete im rechtwinkligen Dreieck',cols:2,rows:9,cw:330,h1:true,cells:{A1:'Hypotenuse gesucht',A2:'Kathete a',A3:'Kathete b',A4:'Hypotenuse c = ?',A6:'Kathete gesucht',A7:'Hypotenuse c',A8:'Kathete a',A9:'Kathete b = ?'},
+      chk:{B4:C('=WURZEL(B2^2+B3^2)','a² + b² = c² – und am Ende die Wurzel ziehen.'),B9:C('=WURZEL(B7^2-B8^2)','Stell a² + b² = c² nach b² um.')}},
+    {name:'Wahrscheinlichkeit',desc:'Laplace: günstige durch mögliche Ergebnisse, als Dezimalzahl oder %',cols:2,rows:6,cw:330,h1:true,cells:{A1:'Laplace-Experiment',A2:'Günstige Ergebnisse',A3:'Mögliche Ergebnisse',A4:'P = ?',A6:'Gegenwahrscheinlichkeit = ?'},
+      chk:{B4:P('?ODER(ABS(B4-B2/B3)<0,001;ABS(B4-B2/B3*100)<0,1)','=B2/B3','Wie viele der möglichen Ergebnisse sind günstig?'),B6:P('?ODER(ABS(B6-(1-B2/B3))<0,001;ABS(B6-(1-B2/B3)*100)<0,1)','=1-B2/B3','Alles, was nicht eintritt: 1 − P (oder 100 % − P).')}},
+    {name:'Mittelwert & Median',desc:'Werte eintragen, Kennwerte selbst bestimmen, prüfen',cols:3,rows:11,cw:230,h1:true,cells:{A1:'Werte',B1:'Kennwert',C1:'Dein Ergebnis',B2:'Mittelwert',B3:'Median',B4:'Spannweite'},
+      chk:{C2:C('=MITTELWERT(A2:A11)','Alle Werte addieren und durch die Anzahl teilen.'),C3:C('=MEDIAN(A2:A11)','Werte der Größe nach sortieren – der mittlere ist der Median.'),C4:C('=MAX(A2:A11)-MIN(A2:A11)','Größter minus kleinster Wert.')}},
+  ].map(t=>({...t,learn:true}));
+  return learn.concat([
     {name:'Leer',desc:'4 Spalten, 8 Zeilen – frei ausfüllen',cols:4,rows:8,cw:150,cells:{}},
     {name:'Wertetabelle + Graph',desc:'x von −5 bis 5 mit f(x) = x². Formel in B2 ändern und runterziehen',cols:2,rows:12,cw:200,h1:true,chart:{xc:0,ycs:[1]},cells:{A1:'x',B1:'f(x)',...fill('A',2,rg(-5,5)),...rowsF('B',2,11,r=>`=A${r}^2`)}},
     {name:'Lineare Funktion',desc:'Steigung m und Achsenabschnitt b eintragen – Tabelle und Graph passen sich an',cols:2,rows:15,cw:220,chart:{xc:0,ycs:[1]},cells:{A1:'m',B1:'2',A2:'b',B2:'-1',A4:'x',B4:'y = m·x + b',...fill('A',5,rg(-5,5)),...rowsF('B',5,11,r=>`=$B$1*A${r}+$B$2`)}},
@@ -907,22 +954,23 @@ function tplList(){
     {name:'Vokabelliste',desc:'Deutsch – Englisch, mit Spalte zum Abhaken',cols:3,rows:16,cw:280,h1:true,cells:{A1:'Deutsch',B1:'Englisch',C1:'✓'}},
     {name:'Ausgaben',desc:'Datum, Zweck, Betrag – die Summe läuft mit',cols:3,rows:14,cw:230,h1:true,cells:{A1:'Datum',B1:'Wofür',C1:'Betrag (€)',B14:'Summe',C14:'=SUMME(C2:C13)'}},
     {name:'Lernplan',desc:'Aufgabe, Fach, bis wann, erledigt',cols:4,rows:12,cw:200,h1:true,cells:{A1:'Aufgabe',B1:'Fach',C1:'Bis',D1:'Erledigt'}},
-  ];
+  ]);
 }
 function miniTbl(t){
   const v=evalTable({rows:t.rows,cols:t.cols,cells:t.cells}),R=Math.min(t.rows,5),C=Math.min(t.cols,4);let h='<table>';
-  for(let r=0;r<R;r++){h+='<tr>';for(let c=0;c<C;c++){const x=v[ckey(r,c)];h+=`<td class="${typeof x==='number'?'n':''}${r===0&&t.h1?' b':''}">${esc(fmtV(x))}</td>`}h+='</tr>'}
+  for(let r=0;r<R;r++){h+='<tr>';for(let c=0;c<C;c++){const x=v[ckey(r,c)],ak=t.chk&&t.chk[ckey(r,c)];h+=`<td class="${typeof x==='number'?'n':''}${r===0&&t.h1?' b':''}${ak?' a':''}">${esc(fmtV(x))}</td>`}h+='</tr>'}
   return h+'</table>';
 }
 function tplPicker(){
   const L=tplList();
-  sheet(`<div class="tbh"><h3 style="margin:0">Tabelle einfügen</h3><button class="btn ghost" data-a="x">Abbrechen</button></div><div class="tpls">${L.map((t,i)=>`<button class="tpl" data-a="t" data-i="${i}"><div class="mini">${miniTbl(t)}</div><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('')}</div>`,
+  const card_=(t,i)=>`<button class="tpl" data-a="t" data-i="${i}"><div class="mini">${miniTbl(t)}</div><b>${esc(t.name)}${t.learn?'<span class="bdg">✓ prüfen</span>':''}</b><small>${esc(t.desc)}</small></button>`;
+  sheet(`<div class="tbh"><h3 style="margin:0">Tabelle einfügen</h3><button class="btn ghost" data-a="x">Abbrechen</button></div><div class="tpls">${L.map((t,i)=>t.learn?'':card_(t,i)).join('')}</div><h4 class="tph">Bonus: Üben & selbst prüfen – du rechnest, die App sagt dir nur, ob es stimmt</h4><div class="tpls">${L.map((t,i)=>t.learn?card_(t,i):'').join('')}</div>`,
     (a,b)=>{if(a==='x')return closeSheet();if(a==='t'){closeSheet();insertTable(L[+b.dataset.i])}});
   card.classList.add('wide');
 }
 function insertTable(t){
   t=t||tplList()[0];const pe=pageEls[curIdx];if(!pe)return;if(!pe.live)ensure(pe);const pg=getPage(pe.pid);
-  const tb={t:'tbl',id:rid(),x:0,y:0,cols:t.cols,rows:t.rows,cw:t.cw||150,rh:44,sz:22,f:'sans',hd:true,h1:!!t.h1,seed:(Math.random()*1e9)>>>0,cells:{...t.cells}};
+  const tb={t:'tbl',id:rid(),x:0,y:0,cols:t.cols,rows:t.rows,cw:t.cw||150,rh:44,sz:22,f:'sans',hd:true,h1:!!t.h1,seed:(Math.random()*1e9)>>>0,cells:{...t.cells},chk:JSON.parse(JSON.stringify(t.chk||{})),res:{}};
   const chH=t.chart?360:0,gap=t.chart?28:0;let d=tdims(tb);
   if(d.h+gap+chH>H-40){const k=(H-40-gap-chH)/d.h;tb.rh*=k;tb.sz*=Math.max(.7,k);d=tdims(tb)}
   const tot=d.h+gap+chH,r=pe.cv.getBoundingClientRect(),pr=pagesEl.getBoundingClientRect(),cy=(pr.top+pr.height/2-r.top)*W/r.width;
@@ -936,6 +984,7 @@ function openTable(pe,item){
   const tb=JSON.parse(JSON.stringify(item));
   let ar=0,ac=0,fr=0,fc=0,drag=null,fillT=null,refA=null,refPos=null,tds=[];
   sheet(`<div class="tbh"><h3 style="margin:0">Tabelle</h3><button class="btn" data-a="x">Fertig</button></div>
+  ${Object.keys(tb.chk||{}).length?'<div class="tbt lrn"><button class="tb pr" data-a="chk">✓ Prüfen</button><button class="tb" data-a="tip">Tipp</button><button class="tb" data-a="sol">Lösung</button></div><p class="hint" id="tline">Werte aus deiner Aufgabe eintragen, Ergebnis in die gelben Felder – dann „Prüfen“.</p>':''}
   <div class="fbar"><span id="cref">A1</span><input id="fx" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Zahl, Text oder =Formel" aria-label="Zellinhalt"></div>
   <div class="tbt"><button class="tb" data-a="sum">Σ Summe</button><button class="tb" data-a="chart">Diagramm</button><button class="tb" data-a="fd">Ausfüllen ↓</button><button class="tb" data-a="fr">Ausfüllen →</button><button class="tb" data-a="clr">Leeren</button><span class="sep"></span>
   <button class="tb" data-a="ar">+ Zeile</button><button class="tb" data-a="dr">− Zeile</button><button class="tb" data-a="ac">+ Spalte</button><button class="tb" data-a="dc">− Spalte</button><span class="sep"></span>
@@ -949,7 +998,9 @@ function openTable(pe,item){
   card.classList.add('wide');
   const gw=$('#gw'),fx=$('#fx'),dot=document.createElement('div');dot.className='fdot';dot.title='Zum Ausfüllen ziehen';
   const rng=()=>({r0:Math.min(ar,fr),r1:Math.max(ar,fr),c0:Math.min(ac,fc),c1:Math.max(ac,fc)});
-  const setCell=(r,c,v)=>{const k=ckey(r,c);if(v===''||v==null)delete tb.cells[k];else tb.cells[k]=String(v).slice(0,500)};
+  if(!tb.chk)tb.chk={};if(!tb.res)tb.res={};
+  const setCell=(r,c,v)=>{const k=ckey(r,c);if(tb.res)delete tb.res[k];if(v===''||v==null)delete tb.cells[k];else tb.cells[k]=String(v).slice(0,500)};
+  const tline=t=>{const el=$('#tline');if(el)el.textContent=t};
   function build(){
     let h='<table class="gt"><thead><tr><th class="corner"></th>';for(let c=0;c<tb.cols;c++)h+=`<th>${CN(c)}</th>`;h+='</tr></thead><tbody>';
     for(let r=0;r<tb.rows;r++){h+=`<tr><th>${r+1}</th>`;for(let c=0;c<tb.cols;c++)h+=`<td data-r="${r}" data-c="${c}"></td>`;h+='</tr>'}
@@ -959,7 +1010,7 @@ function openTable(pe,item){
   }
   function vals(){
     vcache.delete(tb);const v=evalTable(tb);
-    for(let r=0;r<tb.rows;r++)for(let c=0;c<tb.cols;c++){const x=v[ckey(r,c)],td=tds[r][c];td.textContent=fmtV(x);td.classList.toggle('n',typeof x==='number');td.classList.toggle('er',isErr(x));td.classList.toggle('h1',r===0&&!!tb.h1)}
+    for(let r=0;r<tb.rows;r++)for(let c=0;c<tb.cols;c++){const x=v[ckey(r,c)],td=tds[r][c];td.textContent=fmtV(x);td.classList.toggle('n',typeof x==='number');td.classList.toggle('er',isErr(x));td.classList.toggle('h1',r===0&&!!tb.h1);const ck=ckey(r,c),hc=!!(tb.chk&&tb.chk[ck]),rs=hc&&tb.res&&ck in tb.res?tb.res[ck]:null;td.classList.toggle('ans',hc&&rs===null);td.classList.toggle('ok',rs===true);td.classList.toggle('bad',rs===false)}
     const R=rng();tds[R.r1][R.c1].appendChild(dot);
   }
   function selUI(upd){
@@ -1013,6 +1064,13 @@ function openTable(pe,item){
   function act(a){
     if(a==='x')return closeSheet();
     if(a==='chart'){const ref=tb;closeSheet();setTimeout(()=>insertChartFor(pe,ref),0);return}
+    if(a==='chk'){const R=checkTable(tb);tb.res=R.res;vals();selUI();tline(R.total===0?'Trag zuerst die Werte aus deiner Aufgabe ein.':R.n===0?'Noch nichts zum Prüfen – trag deine Ergebnisse in die gelben Felder ein.':R.ok===R.total?'Alles richtig! ✓':`${R.ok} von ${R.total} richtig`+(R.open?` · ${R.open} noch offen`:'')+(R.n>R.ok?' – rote Felder nochmal versuchen.':''));return}
+    if(a==='tip'||a==='sol'){let k=ckey(ar,ac);if(!tb.chk[k]){const R=checkTable(tb),exp=expectedVals(tb);k=Object.keys(tb.chk).find(q=>R.res[q]!==true&&(tb.chk[q].p||(exp[q]!==''&&exp[q]!=null&&!isErr(exp[q]))));if(!k){tline('Alles erledigt – oder markiere ein gelbes Feld.');return}const m=/^([A-Z])(\d+)$/.exec(k);go(+m[2]-1,m[1].charCodeAt(0)-65)}
+      const c=tb.chk[k];
+      if(a==='tip'){tline('Tipp zu '+k+': '+(c.h||'Überleg, welche Werte du brauchst und wie sie zusammenhängen.'));return}
+      if(!(k in tb.res)){tline('Versuch es erst selbst und drück „Prüfen“ – danach kannst du dir die Lösung ansehen.');return}
+      if(!c.f){tline('Für '+k+' gibt es keine fertige Lösung – prüfe durch Einsetzen. '+(c.h||''));return}
+      const e=expectedVals(tb)[k];tline(isErr(e)||e==null?'Für '+k+' fehlen noch Angaben.':'Lösung für '+k+': '+(typeof e==='number'?fmtV(Math.abs(e)>=.1?Math.round(e*100)/100:+e.toPrecision(3)):fmtV(e))+' – rechne nach, wie man darauf kommt.');return}
     if(a==='sum')autoSum();if(a==='fd')fillBtn('d');if(a==='fr')fillBtn('r');
     if(a==='clr'){const R=rng();for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++)setCell(r,c,'');vals();selUI(true)}
     if(a==='ar'){if(tb.rows<100){tb.rows++;build()}else toast('Höchstens 100 Zeilen')}
