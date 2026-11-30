@@ -58,7 +58,10 @@ svg{width:21px;height:21px;display:block;flex:none}
 .bc{grid-area:c;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
 .bc::-webkit-scrollbar{display:none}.bc>:first-child{margin-left:auto}.bc>:last-child{margin-right:auto}
 .bl h2{font-size:16px;font-weight:600;margin:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:999px){.bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l r" "c c"}}
+.bar{grid-template-columns:auto minmax(0,1fr) auto}.bl,.bc,.br{min-height:60px}.bar .ic{width:46px;height:46px;border-radius:12px}.bar svg{width:24px;height:24px}.seg .ic{width:46px;height:46px}.bar .sw{width:38px;height:38px}.bar .sw i{width:24px;height:24px}.bar .wd{min-width:38px;height:38px;border-radius:19px;font-size:15px}.bar .sep{height:28px;margin:0 4px}.bl{max-width:min(19vw,280px)}.bl h2{font-size:30px}.bc{gap:2px}
+@media(max-width:520px){.bl,.bc,.br{min-height:50px}.bar .ic,.seg .ic{width:42px;height:42px}.bar .sw,.bar .wd{min-width:36px;width:36px;height:36px}.bar .wd.fc{width:auto}}
+.bl{max-width:min(28vw,300px)}.bl h2{min-width:0}.br{flex:none}
+@media(max-width:1279px){.bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l r" "c c"}.bl{max-width:none}.bc,.bl,.br{min-height:52px}}
 .seg{display:flex;gap:2px;flex:none}
 .seg .ic{color:var(--mut)}
 .seg .on{background:var(--acc2);color:var(--acc)}
@@ -807,7 +810,7 @@ function renderTools(){
   if(tool==='pen'||tool==='marker'||tool==='text'){
     o.innerHTML=INK[tool==='marker'?'marker':'pen'].map(c=>`<button class="sw${c===color[tool]?' on':''}" data-c="${c}" aria-label="Farbe"><i style="--c:${c}"></i></button>`).join('')+'<div class="sep"></div>'
      +WID[tool].map((w,i)=>`<button class="wd${i===wi[tool]?' on':''}" data-w="${i}" aria-label="Größe ${i+1}">${tool==='text'?`<span style="font-size:${[13,16,20][i]}px">A</span>`:`<i style="width:${(tool==='pen'?[5,8,12]:[7,11,15])[i]}px;height:${(tool==='pen'?[5,8,12]:[7,11,15])[i]}px"></i>`}</button>`).join('')
-     +(tool==='text'?'<div class="sep"></div>'+FKEYS.map(k=>`<button class="wd fc${k===tfont?' on':''}" data-f="${k}" style="font-family:${FONTS[k][2].replace(/"/g,"'")};font-weight:${FONTS[k][1]};font-size:${k==='caveat'?18:14}px">${FONTS[k][0]}</button>`).join(''):'');
+     +(tool==='text'?'<div class="sep"></div>'+(k=>`<button class="wd fc on" data-f="${FKEYS[(FKEYS.indexOf(k)+1)%FKEYS.length]}" title="Schrift wechseln" style="font-family:${FONTS[k][2].replace(/"/g,"'")};font-weight:${FONTS[k][1]};font-size:${k==='caveat'?18:14}px">${FONTS[k][0]} ⇄</button>`)(tfont):'');
   }else if(tool==='eraser'){
     o.innerHTML=[['part','Teilweise'],['stroke','Ganzer Strich']].map(([k,l])=>`<button class="wd fc${k===emode?' on':''}" data-e="${k}">${l}</button>`).join('')+'<div class="sep"></div>'
       +ERW.map((w,i)=>`<button class="wd${i===ewi?' on':''}" data-ew="${i}" aria-label="Radierergröße ${i+1}"><i style="width:${[6,10,15][i]}px;height:${[6,10,15][i]}px;background:none;box-shadow:0 0 0 1.5px currentColor"></i></button>`).join('');
