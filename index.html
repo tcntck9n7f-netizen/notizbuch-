@@ -117,6 +117,7 @@ svg{width:21px;height:21px;display:block;flex:none}
 .th{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--mut)}
 .th img{width:100%;aspect-ratio:1000/1414;border-radius:3px;box-shadow:0 0 0 1px var(--line),0 4px 12px -6px rgb(0 0 0/.2);background:#fff}
 .th.on img{box-shadow:0 0 0 2px var(--acc)}.th.on{color:var(--acc)}
+.bar2 i.indet{width:35%!important;animation:ind 1.3s ease-in-out infinite}@keyframes ind{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
 .bar2{height:4px;border-radius:2px;background:var(--hov);overflow:hidden}.bar2 i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 .card.wide{width:min(980px,100%);padding:18px}
 .tbh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -870,8 +871,8 @@ pagesEl.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventD
 
 $('#addPg').onclick=()=>{
   commitText();
-  sheet(`<h3>Einfügen</h3><button class="li" data-a="scan">${ico('scan')}Arbeitsblatt scannen</button><button class="li" data-a="pg">${ico('paper')}Neue Seite</button><button class="li" data-a="img">${ico('img')}Bild</button><button class="li" data-a="tbl">${ico('table')}Tabelle mit Formeln</button><button class="li" data-a="fn">${ico('chart')}Funktionsgraph</button>${canRec()?`<button class="li" data-a="rec">${ico('mic')}Audioaufnahme</button>`:''}`,a=>{
-    closeSheet();if(a==='scan')$('#fScan').click();if(a==='pg')addPage();if(a==='img')$('#fImg').click();if(a==='tbl')tplPicker();if(a==='fn')insertChart(pageEls[curIdx],{});if(a==='rec')startRec()});
+  sheet(`<h3>Einfügen</h3><button class="li" data-a="scan">${ico('scan')}Arbeitsblatt scannen</button><button class="li" data-a="pg">${ico('paper')}Neue Seite</button><button class="li" data-a="img">${ico('img')}Bild</button><button class="li" data-a="tbl">${ico('table')}Tabelle mit Formeln</button>${aiReady()||window.__pwa?`<button class="li" data-a="ai">${ico('table')}Tabellen zu den Aufgaben (KI)</button>`:''}<button class="li" data-a="fn">${ico('chart')}Funktionsgraph</button>${canRec()?`<button class="li" data-a="rec">${ico('mic')}Audioaufnahme</button>`:''}`,a=>{
+    closeSheet();if(a==='scan')$('#fScan').click();if(a==='pg')addPage();if(a==='img')$('#fImg').click();if(a==='tbl')tplPicker();if(a==='ai')makeTables();if(a==='fn')insertChart(pageEls[curIdx],{});if(a==='rec')startRec()});
 };
 function addPage(){
   structUndo();const prev=getPage(cur.pages[curIdx]),pid=rid();
@@ -1424,7 +1425,7 @@ $('#menu').onclick=()=>{
   <button class="li" data-a="pen">${ico('pen')}Nur mit Stift zeichnen<span class="tg${penOnly?' on':''}"></span></button>
   <button class="li" data-a="mk">${ico('star')}${pg.mark?'Lesezeichen entfernen':'Lesezeichen setzen'}</button>
   <button class="li" data-a="exp">${ico('share')}Exportieren …</button>
-  <button class="li" data-a="pres">${ico('present')}Präsentieren</button>
+  <button class="li" data-a="pres">${ico('present')}Präsentieren</button>${window.__pwa?`<button class="li" data-a="key">${ico('pencil')}KI-Schlüssel</button>`:''}
   <button class="li" data-a="ren">${ico('pencil')}Notizbuch umbenennen</button>
   <button class="li red" data-a="del"${cur.pages.length<2?' disabled style="opacity:.4"':''}>${ico('trash')}Seite löschen</button></div>`,(a,b)=>{
     if(a==='paper'){const old=pg.paper;if(old!==b.dataset.v){pg.paper=b.dataset.v;commitUndo(pid,pg.s,old)}redrawPid(pid);card.querySelectorAll('.pp').forEach(e=>e.classList.toggle('on',e===b))}
@@ -1434,6 +1435,7 @@ $('#menu').onclick=()=>{
       closeSheet();if(a2==='nb')exportPDF(cur.pages,cur.title);if(a2==='pg')exportPDF([pid],cur.title+' – Seite '+(cur.pages.indexOf(pid)+1));if(a2==='png')exportPage(pid)});
     if(a==='mk'){pg.mark=!pg.mark;touch(pid);closeSheet();onScroll();toast(pg.mark?'Lesezeichen gesetzt':'Lesezeichen entfernt')}
     if(a==='pres')startPres();
+    if(a==='key'){closeSheet();keyDlg()}
     if(a==='ren'){closeSheet();nbMenu(cur.id)}
     if(a==='del'&&cur.pages.length>1){closeSheet();const at=curIdx;structUndo();cur.pages=cur.pages.filter(p=>p!==pid);dropPage(pid);cur.u=Date.now();idxChanged();buildPages();goTo(Math.min(at,cur.pages.length-1));toast('Seite gelöscht – mit ↶ rückgängig machen')}
   });
@@ -1646,6 +1648,85 @@ async function startScan(f){
   step1();
 }
 
+/* ---------- KI: Tabellen zu Aufgaben ---------- */
+let sampler=null;
+const aiReady=()=>true;
+async function aiJSON(prompt,img,signal){
+  if(window.__mockAI)return window.__mockAI(prompt);
+  const key=LS.get('gn-apikey');if(!key)throw{code:'bad_key'};
+  const b64=await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(img)});
+  let r;
+  try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:8000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:prompt}]}]})})}
+  catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'};throw{code:'network'}}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const m=(j&&j.error&&j.error.message)||'';throw{code:r.status===401||r.status===403?'bad_key':r.status===429||r.status===529?'rate_limited':/credit|balance|billing/i.test(m)?'no_credit':'upstream_error',message:m}}
+  return parseJSONloose(((j&&j.content)||[]).filter(c=>c.type==='text').map(c=>c.text).join(''));
+}
+function parseJSONloose(t){t=String(t||'').trim();try{return JSON.parse(t)}catch(e){}const m=/```(?:json)?\s*([\s\S]*?)```/.exec(t);if(m){try{return JSON.parse(m[1])}catch(e){}}const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}throw{code:'invalid_json'}}
+function aiPrompt(pg){return`Du hilfst einer Schülerin oder einem Schüler, Übungsaufgaben selbst zu lösen. Auf dem Bild ist eine Seite mit Aufgaben (zum Beispiel ein Arbeitsblatt).${pg.ptxt?`\n\nText der Seite aus der PDF (hilft beim Lesen):\n"""${pg.ptxt.slice(0,6000)}"""`:''}
+
+Lege NUR für Aufgaben, bei denen eine Tabelle beim Rechnen wirklich hilft (z. B. Verteilungsrechnung, Gewinnverteilung, Prozent- und Zinsrechnung, Wertetabellen, Statistik, Kalkulation), je eine Tabelle an. Für Aufgaben, bei denen keine Tabelle hilft (Text, Begründen, Zeichnen, Beweisen …), lege keine an.
+
+Regeln:
+- Trag Beschriftungen und NUR die gegebenen Werte aus der Aufgabe ein. Trag KEINE Ergebnisse ein – die Person soll selbst rechnen.
+- Zahlen ohne Tausenderpunkte und ohne Einheit, mit Dezimalkomma: "22500", "2,5". Prozentsätze als Zahl (4 für 4 %).
+- Jede gesuchte Zelle bleibt in "zellen" leer und steht in "pruefen" mit einer Formel, die das richtige Ergebnis aus den anderen Zellen berechnet, und einem kurzen Tipp, der einen Denkanstoß gibt, aber nicht die ganze Formel verrät.
+- Formelsprache wie deutsches Excel: beginnt mit "=", Bezüge wie B2, $B$2, Bereiche B2:B5, Argumente mit ";" getrennt, Dezimalkomma, Potenz mit ^. Erlaubte Funktionen: SUMME, MITTELWERT, MIN, MAX, ANZAHL, ANZAHL2, PRODUKT, SUMMENPRODUKT, RUNDEN, ABRUNDEN, AUFRUNDEN, WURZEL, POTENZ, ABS, WENN, UND, ODER, REST, GANZZAHL, MEDIAN, STABW, LN, LOG, EXP, PI(). Formeln dürfen andere gesuchte Zellen verwenden.
+- Höchstens 6 Spalten und 20 Zeilen pro Tabelle, Spalte A für Beschriftungen, "spaltenbreite" zwischen 120 und 300 (alle Spalten zusammen höchstens 900).
+- Ist eine Angabe mehrdeutig, nimm die übliche Schulbuch-Lesart und erwähne das kurz in "hinweis".
+
+Antworte nur mit JSON in genau dieser Form:
+{"tabellen":[{"aufgabe":"1","titel":"Gewinnverteilung nach Kapitalanteilen","spalten":3,"zeilen":6,"spaltenbreite":220,"zellen":{"A1":"Gesellschafter","B1":"Einlage","C1":"Gewinnanteil","A2":"A","B2":"22500"},"pruefen":{"C2":{"formel":"=B2/SUMME(B2:B4)*B6","tipp":"Welcher Anteil vom Gesamtkapital gehört A?"}}}],"hinweis":""}`}
+function aiErr(e){const c=e&&e.code;toast({not_granted:'Du hast Claude für diese Seite nicht erlaubt.',images_unavailable:'Hier kann die Seite keine Bilder an Claude schicken.',rate_limited:'Gerade zu viele Anfragen – versuch es gleich nochmal.',invalid_json:'Claude hat keine lesbaren Tabellen geliefert – bitte nochmal versuchen.',refused:'Claude hat die Anfrage abgelehnt.',bad_key:'Der KI-Schlüssel ist ungültig – unter „Mehr“ prüfen.',no_credit:'Kein Guthaben mehr auf dem Anthropic-Konto.',network:'Keine Verbindung – Internet prüfen.',sampling_disabled:'Claude ist für dein Konto hier nicht verfügbar.'}[c]||'Hat nicht geklappt – bitte nochmal versuchen.')}
+async function makeTables(){
+  if(!cur)return;const pid=cur.pages[curIdx],pg=getPage(pid);
+  if(window.__pwa&&!LS.get('gn-apikey')&&!window.__mockAI){keyDlg(makeTables);return}
+  if(!aiReady()){toast('Diese Funktion ist hier nicht verfügbar');return}
+  const ctl=new AbortController();
+  sheet(`<h3>Aufgaben werden gelesen …</h3><p class="hint">Claude liest die Seite und legt passende Tabellen an. Das dauert meist 20–60 Sekunden.</p><div class="bar2"><i class="indet"></i></div><div class="acts"><button class="btn ghost" data-a="x">Abbrechen</button></div>`,a=>{if(a==='x')closeSheet()});
+  onClose=()=>ctl.abort();
+  try{
+    await awaitImgs([pid]);const c=renderThumb(pid,1400),img=await new Promise(res=>c.toBlob(res,'image/jpeg',.85));
+    const data=await aiJSON(aiPrompt(pg),img,ctl.signal);if(ctl.signal.aborted)return;
+    onClose=null;closeSheet();applyTables(data);
+  }catch(e){if(ctl.signal.aborted||(e&&e.code==='cancelled'))return;onClose=null;closeSheet();aiErr(e)}
+}
+function applyTables(data){
+  const ci=(v,a,b,d)=>{v=parseInt(v,10);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d};
+  const list=Array.isArray(data&&data.tabellen)?data.tabellen.slice(0,8):[],note=data&&typeof data.hinweis==='string'?data.hinweis.slice(0,400):'';
+  const blocks=[];
+  for(const t of list){
+    if(!t||typeof t!=='object')continue;const cols=ci(t.spalten,1,8,3),rows=ci(t.zeilen,1,30,6);let cw=Math.max(100,Math.min(340,+t.spaltenbreite||180));if(cols*cw*1.4>1300||cols*cw+cw*.4>940)cw=940/(cols+.4);
+    const cells={},chk={},inside=K=>{const cc=K.charCodeAt(0)-65,rr=+K.slice(1)-1;return cc<cols&&rr<rows&&rr>=0};
+    if(t.zellen&&typeof t.zellen==='object')for(const k in t.zellen){const K=String(k).toUpperCase();if(!/^[A-Z]\d{1,3}$/.test(K)||!inside(K))continue;const v=String(t.zellen[k]??'').slice(0,200);if(v.trim()&&!v.trim().startsWith('='))cells[K]=v}
+    if(t.pruefen&&typeof t.pruefen==='object')for(const k in t.pruefen){const K=String(k).toUpperCase(),o=t.pruefen[k];if(!/^[A-Z]\d{1,3}$/.test(K)||!inside(K)||!o||typeof o!=='object')continue;let f=String(o.formel??o.f??'').trim();if(!f)continue;if(!f.startsWith('='))f='='+f;try{astOf(f.slice(1))}catch(e){continue}delete cells[K];chk[K]={f:f.slice(0,400),h:String(o.tipp??o.h??'').slice(0,300)}}
+    if(!Object.keys(cells).length&&!Object.keys(chk).length)continue;
+    const nr=String(t.aufgabe??'').slice(0,10).trim(),ti=String(t.titel??'').slice(0,60).trim();
+    blocks.push({title:(nr?'Aufgabe '+nr:'Aufgabe')+(ti?' – '+ti:''),tb:{t:'tbl',id:rid(),x:0,y:0,cols,rows,cw,rh:44,sz:22,f:'sans',hd:true,h1:true,seed:(Math.random()*1e9)>>>0,cells,chk,res:{}}});
+  }
+  if(!blocks.length){sheet(`<h3>Keine Tabellen nötig</h3><p class="hint">Auf dieser Seite hat Claude keine Aufgabe gefunden, bei der eine Tabelle beim Rechnen hilft.${note?' '+esc(note):''}</p><div class="acts"><button class="btn" data-a="x">OK</button></div>`,()=>closeSheet());return}
+  structUndo();let at=curIdx+1,pg=null,y=0;const first=at,made=[];
+  const newPage=()=>{const pid=rid();pg={paper:'blank',bg:'',ptxt:'',mark:false,u:Date.now(),s:[]};pages.set(pid,pg);cur.pages.splice(at,0,pid);made.push(pid);at++;y=60};
+  newPage();
+  for(const b of blocks){
+    let d=tdims(b.tb);const maxH=H-200;if(d.h>maxH){const k=maxH/d.h;b.tb.rh*=k;b.tb.sz*=Math.max(.7,k);d=tdims(b.tb)}
+    if(y+56+d.h>H-40&&pg.s.length)newPage();
+    pg.s.push({t:'text',x:(W-d.w)/2,y,txt:b.title,sz:30,c:'#14171c',f:'sans',seed:1});
+    b.tb.x=(W-d.w)/2;b.tb.y=y+50;pg.s.push(b.tb);y=b.tb.y+d.h+56;
+  }
+  made.forEach(touch);buildPages();goNow(first);
+  sheet(`<h3>${blocks.length} ${blocks.length===1?'Tabelle':'Tabellen'} erstellt</h3><p class="hint">Die gegebenen Werte sind eingetragen. Die gelben Felder rechnest du selbst – dann die Tabelle mit dem Text-Werkzeug antippen und „Prüfen“. Vergleiche die Werte kurz mit dem Blatt: Claude kann sich verlesen.</p>${note?`<p class="hint"><b>Hinweis:</b> ${esc(note)}</p>`:''}<div class="acts"><button class="btn" data-a="x">Los geht's</button></div>`,()=>closeSheet());
+}
+function keyDlg(then){
+  const k=LS.get('gn-apikey')||'';
+  sheet(`<h3>KI-Schlüssel</h3><p class="hint">Damit die App Aufgaben lesen kann, braucht sie einen API-Schlüssel von Anthropic (console.anthropic.com → API Keys). Das kostet pro Seite meist nur wenige Cent und läuft getrennt von deinem Claude-Abo. Der Schlüssel bleibt nur auf diesem Gerät und ist nicht in Sicherungen enthalten.</p>
+  <input type="text" id="nt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(k)}">
+  <div class="acts">${k?'<button class="btn ghost" data-a="rm">Entfernen</button>':''}<button class="btn ghost" data-a="x">Abbrechen</button><button class="btn" data-a="ok">Speichern</button></div>`,a=>{
+    if(a==='x')return closeSheet();if(a==='rm'){LS.del('gn-apikey');closeSheet();toast('Schlüssel entfernt');return}
+    if(a==='ok'){const v=$('#nt').value.trim();if(!/^sk-ant-[\w-]{10,}$/.test(v)){toast('Das sieht nicht wie ein Anthropic-Schlüssel aus');return}LS.set('gn-apikey',v);closeSheet();toast('Gespeichert');if(then)then()}});
+}
+
 /* ---------- presentation ---------- */
 let pres=false,laser=[],laserPe=null,laserRaf=0;
 function laserFrame(){
@@ -1732,8 +1813,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur)la
 (async()=>{
   if(!window.claude||!window.claude.use)return;
   try{
-    const [d,u,dd,as]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads').catch(()=>null),claude.use('assets').catch(()=>null)]);
-    dl=dd;assets=as;if(!d||!u)return;
+    const [d,u,dd,as,sm]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads').catch(()=>null),claude.use('assets').catch(()=>null),claude.use('sample').catch(()=>null)]);
+    dl=dd;assets=as;sampler=sm;if(!d||!u)return;
     const id=await u.id();if(!id||!/^[\w\-.~:@+]+$/.test(id))return;
     db=d;uid=id;setSync('Verbindet …');
     const t=setTimeout(()=>setSync('Cloud gerade nicht erreichbar – lokal gesichert'),10000);
