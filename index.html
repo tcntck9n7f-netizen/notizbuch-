@@ -135,7 +135,7 @@ svg{width:21px;height:21px;display:block;flex:none}
 .gt tbody th{left:0;top:auto;padding:0 6px}
 .gt .corner{left:0;z-index:2}
 .gt td{min-width:90px;max-width:180px;height:38px;padding:0 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell;position:relative;-webkit-user-select:none;user-select:none}
-.gt td.h1{font-weight:700;background:var(--hov)}.gt td.ans{background:#fff3c4;color:#2a2520}.gt td.ok{background:#e3f5e8;color:#14532d}.gt td.bad{background:#fbe4e2;color:#7f1d1d}.gt td.ok::after{content:'✓';position:absolute;left:4px;top:2px;font-size:11px;font-weight:800;color:#1f9d55}.gt td.bad::after{content:'✗';position:absolute;left:4px;top:2px;font-size:11px;font-weight:800;color:#d9372b}.lrn{padding:0 0 6px}.tb.pr{background:var(--acc);color:light-dark(#fff,#15171c)}.tph{margin:18px 0 10px;font-size:13px;font-weight:600;color:var(--mut);text-transform:none}.tph:first-of-type{margin-top:4px}.bdg{display:inline-block;font-size:11px;font-weight:700;color:#1f7a44;background:#e3f5e8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}.gt td.n{text-align:right}.gt td.er{color:#e5484d;font-weight:500}
+.gt td.h1{font-weight:700;background:var(--hov)}.gt td.ans{background:#fff3c4;color:#2a2520}.gt td.ok{background:#e3f5e8;color:#14532d}.gt td.bad{background:#fbe4e2;color:#7f1d1d}.gt td.ok::after{content:'✓';position:absolute;left:4px;top:2px;font-size:11px;font-weight:800;color:#1f9d55}.gt td.alm{background:#ffe7c2;color:#6b3d00}.gt td.alm::after{content:'≈';position:absolute;left:4px;top:1px;font-size:12px;font-weight:800;color:#c27200}.gt td.bad::after{content:'✗';position:absolute;left:4px;top:2px;font-size:11px;font-weight:800;color:#d9372b}.lrn{padding:0 0 6px}.tb.pr{background:var(--acc);color:light-dark(#fff,#15171c)}.tph{margin:18px 0 10px;font-size:13px;font-weight:600;color:var(--mut);text-transform:none}.tph:first-of-type{margin-top:4px}.bdg{display:inline-block;font-size:11px;font-weight:700;color:#1f7a44;background:#e3f5e8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}.gt td.n{text-align:right}.gt td.er{color:#e5484d;font-weight:500}
 .gt td.sel{background:var(--acc2)}
 .gt td.cur{box-shadow:inset 0 0 0 2px var(--acc);background:var(--panel)}
 .gt td.ft{box-shadow:inset 0 0 0 1px var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
@@ -157,7 +157,7 @@ svg{width:21px;height:21px;display:block;flex:none}
 .cpv{background:var(--bg);border-radius:12px;padding:10px;display:grid;place-items:center;min-height:120px}.cpv canvas{display:block;border-radius:4px}
 .g2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .chip{height:34px;min-width:40px;padding:0 14px;border-radius:17px;background:var(--hov);font-size:14px;font-weight:500}.chip.on{background:var(--acc);color:#fff}
-#ed{-webkit-user-select:none;user-select:none}#ed .tin{-webkit-user-select:text;user-select:text}
+#ed{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#pages{overscroll-behavior:contain}#ed .tin{-webkit-user-select:text;user-select:text}
 .sbox{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:20px;background:var(--hov);color:var(--mut)}.sbox svg{width:17px;height:17px}.sbox input{border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none;width:140px}
 .fol{max-width:1180px;margin:-14px auto 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.fol .ic{width:34px;height:34px;color:var(--mut)}.chip.ghost{background:none;color:var(--mut);display:inline-flex;align-items:center;gap:4px}.chip.ghost svg{width:16px;height:16px}
 #grid.list{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -177,6 +177,13 @@ mark{background:#ffe58a;color:#16181c;border-radius:2px;padding:0 1px}
 #recT{font-variant-numeric:tabular-nums;min-width:40px}
 .pres .bar,.pres #cnt,.pres #selBar{display:none!important}.pres #presBar{display:flex}.pres #pages{background:#1b1c1f;padding:12px 12px 80px}
 @media(max-width:520px){.sbox input{width:90px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.bc .ic{width:36px;height:36px}.sw,.wd{min-width:30px;width:30px;height:30px}.wd.fc{width:auto}.sep{margin:0 3px}#pages{padding:16px 8px 110px}}
+.svst{font:600 12px system-ui,-apple-system,sans-serif;color:#2e7d4f;padding:0 6px;white-space:nowrap}.svst.busy{color:var(--mut,#777)}.svst.err{color:#c62828}
+#svErr{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;display:none;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:min(680px,94vw);padding:14px 16px;border-radius:14px;background:#c62828;color:#fff;font:15px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px #0005}
+#svErr .btn{background:#fff;color:#c62828}#svErr .btn.ghost{background:transparent;color:#fff;border:1px solid #fff8}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}.btile{position:relative}.bins{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:10px 8px;border-radius:12px;background:var(--panel);box-shadow:0 0 0 1px var(--line);text-align:center}.bins span{font-weight:600;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bins small{font-size:12px;color:var(--mut)}.bins canvas{background:#fffdf7;border-radius:6px}.bmore{position:absolute;top:4px;right:4px}.li.red{color:#e5484d}.btn.red{background:#e5484d;color:#fff}
+#exTape{align-self:center;margin:6px 0 -4px;padding:6px 26px;border:0;font:700 15px/1.2 'Caveat',system-ui,sans-serif;letter-spacing:.02em;color:#fff;transform:rotate(-1.2deg);background:repeating-linear-gradient(135deg,rgb(204 40 40/.92) 0 10px,rgb(220 60 55/.92) 10px 20px);clip-path:polygon(0 8%,3% 0,7% 9%,11% 1%,15% 8%,19% 0,100% 0,100% 100%,97% 92%,93% 100%,89% 91%,85% 100%,81% 92%,0 100%);box-shadow:0 2px 6px rgb(0 0 0/.18);z-index:5;flex:none;cursor:pointer;font-size:18px}#exTape.hid{display:none}
+.exam #blkBtn,.exam #sBlk,.exam .card .lrn,.exam .card #tline,.exam .card details.fh,.exam .card .tbt [data-a=sum],.exam .card .tbt [data-a=chart],.exam .card .tbt [data-a=fd],.exam .card .tbt [data-a=fr],.exam .card .fdot{display:none!important}
+.rvl{max-height:min(56vh,560px);overflow:auto;margin-top:10px}.rvt{padding:10px 0;border-top:1px solid var(--line)}.rvh{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}.rvh input{width:20px;height:20px}.rvr{display:flex;gap:12px;align-items:center;margin:6px 0}.rvr canvas{border-radius:6px;box-shadow:0 0 0 1px var(--line);flex:none}.rvi{flex:1;min-width:0}.rvi small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}.rvi input{width:100%;max-width:220px;font-size:17px}
 .note{max-width:1180px;margin:-12px auto 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--acc2);font-size:14px}.note.hid{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.recdot{animation:none}}
 
@@ -242,6 +249,7 @@ mark{background:#ffe58a;color:#16181c;border-radius:2px;padding:0 1px}
       <label class="sbox" id="sbox"><input id="q" type="search" placeholder="Suchen" autocomplete="off" aria-label="Notizen durchsuchen"></label>
       <button class="btn ghost" id="bkBtn"></button>
       <button class="btn ghost" id="pdfBtn"></button>
+      <button class="btn ghost" id="setBtn"></button>
       <button class="btn" id="newBtn"></button>
     </div>
   </div>
@@ -255,6 +263,7 @@ mark{background:#ffe58a;color:#16181c;border-radius:2px;padding:0 1px}
     <div class="bl"><button class="ic" id="back" aria-label="Zurück zur Bibliothek" title="Bibliothek"></button><h2 id="ttl"></h2></div>
     <div class="bc"><div class="seg" id="tools"></div><div class="sep" id="osep"></div><div id="opts"></div></div>
     <div class="br">
+      <button class="ic" id="blkBtn" aria-label="Formel-Bausteine" title="Bausteine"></button>
       <button class="ic" id="instBtn" aria-label="Lineal und Geodreieck" title="Lineal / Geodreieck"></button>
       <button class="ic" id="undo" aria-label="Rückgängig" title="Rückgängig"></button>
       <button class="ic" id="redo" aria-label="Wiederholen" title="Wiederholen"></button>
@@ -262,9 +271,11 @@ mark{background:#ffe58a;color:#16181c;border-radius:2px;padding:0 1px}
       <button class="ic" id="menu" aria-label="Mehr" title="Mehr"></button>
     </div>
   </header>
+  <button id="exTape" class="hid" title="Klausur-Modus beenden"></button>
   <div id="pages"></div>
   <div id="selBar" class="pill"></div>
   <div id="cnt" class="pill">
+    <span id="svst" class="svst" aria-live="polite">Gespeichert ✓</span><span class="sep" style="margin:0 2px"></span>
     <button class="ic" id="prevP" aria-label="Vorherige Seite"></button><button id="cntT" title="Seitenübersicht"></button><button class="ic" id="nextP" aria-label="Nächste Seite"></button>
     <span class="sep" style="margin:0 2px"></span>
     <button class="ic" id="zOut" aria-label="Verkleinern"></button><button id="zl" title="Auf 100 % zurücksetzen">100 %</button><button class="ic" id="zIn" aria-label="Vergrößern"></button>
@@ -297,6 +308,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W=1000,H=1414;
 const COVERS=['#2f4a7a','#b5523b','#3f6b4f','#c08a4b','#6b4a6e','#3a3632'];
+const EXTRAS=[['audio','Audioaufnahmen','Ton zu deinen Notizen aufnehmen (Einfügen → Audioaufnahme)'],['pres','Präsentationsmodus','Seiten im Vollbild zeigen, mit Laserpointer'],['music','Notenlinien','Notenpapier in der Papierauswahl'],['hand','Handschrift-Schriften','Getippten Text in Handschrift anzeigen (Text-Werkzeug, Auswahl, Tabellen)']];
+const ext=k=>{try{return!!(JSON.parse(LS.get('gn-extras')||'{}')||{})[k]}catch(e){return false}};
 const PAPERS=[['blank','Blanko'],['lined','Liniert'],['grid','Kariert'],['small','Kästchen'],['dots','Punkte'],['cornell','Cornell'],['music','Noten']];
 const INK={pen:['#14171c','#3366ff','#e0362c','#14915a'],marker:['#ffd60a','#7cf08b','#ff7ac6','#6ad1ff']};
 const WID={pen:[2,3.6,6.5],marker:[16,26,38],text:[26,38,60]};
@@ -307,11 +320,12 @@ const P={back:'M15 5l-7 7 7 7',undo:'M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-2',redo
  lasso:'M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5-8-2.2-8-5 3.6-5 8-5zM7 12.6c-1.4 1.7-.8 3.6 1.3 3.6 1.7 0 2.1 1.8.7 3.8',text:'M5 7V5h14v2M12 5v14M9 19h6',
  hand:'M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0V15c0 3.5-2.5 6-6 6-2.4 0-3.8-1-5.2-3L3.5 14a1.5 1.5 0 012.4-1.8L8 15',
  up:'M6 15l6-6 6 6',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',img:'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01',trash:'M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13',pencil:'M4 20l4-1L19 8l-3-3L5 16z',
- grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',table:'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14',chart:'M4 4v16h16M7 15l4-5 3 3 5-7',ruler:'M4 16L16 4l4 4L8 20zM8 12l1.5 1.5M11 9l1.5 1.5M14 6l1.5 1.5',scan:'M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10',close:'M6 6l12 12M18 6L6 18',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4',star:'M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z',folder:'M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z',mic:'M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4',play:'M8 5l11 7-11 7z',share:'M12 3v12M7 8l5-5 5 5M5 14v5h14v-5',present:'M3 5h18v11H3zM8 21l4-5 4 5',paper:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',copy:'M9 9h11v11H9zM5 15V4h11',pdf:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h4'};
+ clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',blk:'M4 13h7v7H4zM13 13h7v7h-7zM8.5 4h7v7h-7z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',table:'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14',chart:'M4 4v16h16M7 15l4-5 3 3 5-7',ruler:'M4 16L16 4l4 4L8 20zM8 12l1.5 1.5M11 9l1.5 1.5M14 6l1.5 1.5',scan:'M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10',close:'M6 6l12 12M18 6L6 18',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4',star:'M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z',folder:'M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z',mic:'M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4',play:'M8 5l11 7-11 7z',share:'M12 3v12M7 8l5-5 5 5M5 14v5h14v-5',present:'M3 5h18v11H3zM8 21l4-5 4 5',paper:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',copy:'M9 9h11v11H9zM5 15V4h11',pdf:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h4'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==='more'?3:1.7}" stroke-linecap="round" stroke-linejoin="round"><path d="${P[k]}"/></svg>`;
 const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);
+let pend=0,saveErr='',dirtySince=0,edDraft=null;const failed=new Set();
 const LS={get:k=>mem.has(k)?mem.get(k):null,
-  set(k,v){mem.set(k,v);IDB.tx('kv','readwrite',s=>s.put(v,k)).catch(()=>setSync('Speichern fehlgeschlagen – Gerätespeicher voll?'));return storeOk},
+  set(k,v){mem.set(k,v);if(!storeOk)return false;pend++;IDB.tx('kv','readwrite',s=>s.put(v,k)).then(()=>{pend--;okKey(k);svUI()},e=>{pend--;failed.add(k);if(k.startsWith('gn-p-'))dirty.add(k.slice(5));else if(k==='gn-index')idxDirty=true;saveFail(e&&e.name==='QuotaExceededError'?'Der Gerätespeicher ist voll':'Der Gerätespeicher hat das Speichern abgelehnt');setSync('Speichern fehlgeschlagen')});return true},
   del(k){mem.delete(k);IDB.tx('kv','readwrite',s=>s.delete(k)).catch(()=>{})}};
 const okId=s=>typeof s==='string'&&/^[a-z0-9]{3,40}$/i.test(s);
 const okCol=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
@@ -331,14 +345,14 @@ let db=null,uid=null,dl=null,assets=null,cloudQ=Promise.resolve(),dirty=new Set(
 let cur=null,pageEls=[],curIdx=0,zoom=1,zT=0,busy=false;
 let emode='part',ewi=1,tfont='caveat',tool='pen',color={pen:INK.pen[0],marker:INK.marker[0],text:INK.pen[0]},wi={pen:1,marker:1,text:1},penOnly=false,penSeen=false;
 let undo=[],redo=[],drawing=null,gest=null,sel=null,editing=null,tableEd=null,onClose=null;
-const vcache=new WeakMap();
-const tp=new Map();
+let vcache=new WeakMap();const vcacheReset=()=>{vcache=new WeakMap()};
+const tp=new Map(),ign=new Set();let penUpT=0;
 
 /* ---------- storage ---------- */
 const encI=s=>isInk(s)?{t:s.t,c:s.c,w:+(+s.w).toFixed(2),d:s.pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)+','+Math.round(q[2]*9)).join(';')}:{...s};
 const enc=p=>{const o={paper:p.paper,u:p.u,s:p.s.map(encI)};if(p.bg)o.bg=p.bg;if(p.ptxt)o.ptxt=p.ptxt;if(p.mark)o.mark=true;return o};
 function decChk(s){const chk={},res={};if(s.chk&&typeof s.chk==='object')for(const k in s.chk){const c=s.chk[k];if(!/^[A-Z]\d{1,3}$/.test(k)||!c||typeof c!=='object')continue;const o={};for(const f of['f','p','h'])if(typeof c[f]==='string')o[f]=c[f].slice(0,400);if(c.o)o.o=true;chk[k]=o}
-  if(s.res&&typeof s.res==='object')for(const k in s.res)if(chk[k])res[k]=!!s.res[k];return{chk,res}}
+  if(s.res&&typeof s.res==='object')for(const k in s.res)if(chk[k])res[k]=s.res[k]==='a'?'a':!!s.res[k];const o={chk,res};if(Number.isInteger(+s.dec)&&s.dec!==undefined&&s.dec!==null&&+s.dec>=0&&+s.dec<=6)o.dec=+s.dec;return o}
 function decI(s){
   if(!s||typeof s!=='object')return null;
   if(s.t==='text')return{t:'text',x:+s.x||0,y:+s.y||0,txt:String(s.txt||'').slice(0,5000),sz:Math.max(8,Math.min(400,+s.sz||38)),c:okCol(s.c)?s.c:'#14171c',f:FONTS[s.f]?s.f:'sans',seed:(+s.seed>>>0)||1};
@@ -352,21 +366,35 @@ function decI(s){
   return pts.length?{t:s.t==='marker'?'marker':'pen',c:okCol(s.c)?s.c:'#14171c',w:+s.w||3,pts}:null;
 }
 const dec=o=>({paper:PAPERS.some(x=>x[0]===o.paper)?o.paper:'blank',bg:okSrc(o.bg)?o.bg:'',ptxt:typeof o.ptxt==='string'?o.ptxt.slice(0,20000):'',mark:!!o.mark,u:+o.u||0,s:(Array.isArray(o.s)?o.s:[]).map(decI).filter(Boolean)});
-const sanitize=o=>({u:+o.u||0,folders:(Array.isArray(o.folders)?o.folders:[]).filter(f=>f&&okId(f.id)).map(f=>({id:f.id,name:String(f.name||'Ordner').slice(0,60)})),nbs:(Array.isArray(o.nbs)?o.nbs:[]).filter(n=>n&&okId(n.id)).map(n=>({id:n.id,title:String(n.title||'Notizbuch').slice(0,80),color:okCol(n.color)?n.color:COVERS[0],paper:PAPERS.some(x=>x[0]===n.paper)?n.paper:'lined',pages:(Array.isArray(n.pages)?n.pages:[]).filter(okId),folder:okId(n.folder)?n.folder:'',u:+n.u||0})).filter(n=>n.pages.length)});
+const sanitize=o=>({u:+o.u||0,folders:(Array.isArray(o.folders)?o.folders:[]).filter(f=>f&&okId(f.id)).map(f=>({id:f.id,name:String(f.name||'Ordner').slice(0,60)})),nbs:(Array.isArray(o.nbs)?o.nbs:[]).filter(n=>n&&okId(n.id)).map(n=>({id:n.id,title:String(n.title||'Notizbuch').slice(0,80),color:okCol(n.color)?n.color:COVERS[0],paper:PAPERS.some(x=>x[0]===n.paper)?n.paper:'lined',pages:(Array.isArray(n.pages)?n.pages:[]).filter(okId),folder:okId(n.folder)?n.folder:'',u:+n.u||0,...(n.exam&&n.exam.on?{exam:{on:true,end:+n.exam.end||0}}:{})})).filter(n=>n.pages.length)});
 try{const o=JSON.parse(LS.get('gn-index')||'null');if(o)index=sanitize(o)}catch(e){}
 if(!index.nbs.length){const pid=rid();index.nbs.push({id:rid(),title:'Meine Notizen',color:COVERS[0],paper:'lined',pages:[pid],u:Date.now()});pages.set(pid,{paper:'lined',bg:'',u:0,s:[]})}
 
 function getPage(pid){if(!pages.has(pid)){let p=null;try{const o=JSON.parse(LS.get('gn-p-'+pid)||'null');if(o)p=dec(o)}catch(e){}pages.set(pid,p||{paper:cur?cur.paper:'blank',bg:'',u:0,s:[]})}return pages.get(pid)}
 const col=()=>db.collection('data/users/'+uid);
 function touch(pid){const p=getPage(pid);p.u=Date.now();dirty.add(pid);if(cur)cur.u=p.u;idxChanged()}
-function idxChanged(){index.u=Date.now();idxDirty=true;clearTimeout(saveT);saveT=setTimeout(flush,900)}
+function idxChanged(){index.u=Date.now();idxDirty=true;clearTimeout(saveT);const now=Date.now();if(!dirtySince)dirtySince=now;saveT=setTimeout(flush,Math.max(0,Math.min(700,dirtySince+1500-now)));svUI()}
+function liveChg(pid){dirty.add(pid);idxChanged()}
+function textDraft(){const ed=editing;if(!ed)return null;const txt=ed.ta.value.replace(/\s+$/,''),pg=getPage(ed.pe.pid);let s=pg.s;
+  if(ed.item){if(s.includes(ed.item))s=txt?s.map(x=>x===ed.item?{...ed.item,txt}:x):s.filter(x=>x!==ed.item)}else if(txt)s=s.concat([{t:'text',x:ed.x,y:ed.y,txt,sz:ed.sz,c:ed.c,f:ed.f,seed:ed.seed}]);
+  return{pid:ed.pe.pid,s}}
+function draftPage(id){const pg=getPage(id);for(const f of [textDraft,edDraft]){const d=f&&f();if(d&&d.pid===id)return{...pg,s:d.s}}return pg}
+function wr(k,v){const ok=LS.set(k,v);if(!ok&&!(db&&uid)){failed.add(k);if(k.startsWith('gn-p-'))dirty.add(k.slice(5));else idxDirty=true;saveFail('Der Speicher des Geräts hat die Daten abgelehnt (voll oder gesperrt)')}return ok}
+function okKey(k){if(failed.delete(k)&&!failed.size)saveOk()}
+function svUI(){const el=$('#svst');if(!el)return;const b=dirty.size||idxDirty||pend;el.textContent=saveErr?'⚠ Nicht gespeichert':b?'Speichert …':'Gespeichert ✓';el.className='svst'+(saveErr?' err':b?' busy':'')}
+function saveFail(why){const first=!saveErr;saveErr=why;svUI();if(!first)return;
+  let el=$('#svErr');if(!el){el=document.createElement('div');el.id='svErr';el.setAttribute('role','alert');document.body.appendChild(el)}
+  el.innerHTML=`<div><b>Achtung: Speichern fehlgeschlagen.</b><br>${esc(why)}. Deine letzten Änderungen sind noch nicht sicher. Schließ die App jetzt nicht${typeof backupExport==='function'?' und erstelle eine Sicherung':''}.</div><div class="row">${typeof backupExport==='function'?'<button class="btn ghost" data-e="bk">Sicherung erstellen</button>':''}<button class="btn" data-e="re">Erneut versuchen</button></div>`;
+  el.style.display='flex';el.onclick=e=>{const a=e.target.closest('[data-e]');if(!a)return;if(a.dataset.e==='bk')backupExport();if(a.dataset.e==='re'){saveErr='';el.style.display='none';idxDirty=true;flush()}}}
+function saveOk(){if(saveErr){saveErr='';const el=$('#svErr');if(el)el.style.display='none'}svUI()}
 function flush(){
-  clearTimeout(saveT);
-  const bodies=[...dirty].map(id=>[id,enc(getPage(id))]);dirty.clear();
+  clearTimeout(saveT);dirtySince=0;
+  const bodies=[...dirty].map(id=>[id,enc(draftPage(id))]);dirty.clear();
   const doIdx=idxDirty;idxDirty=false;
-  if(!bodies.length&&!doIdx)return;
-  let ok=LS.set('gn-index',JSON.stringify(index));
-  for(const [id,b] of bodies)ok=LS.set('gn-p-'+id,JSON.stringify(b))&&ok;
+  if(!bodies.length&&!doIdx){svUI();return}
+  let ok=wr('gn-index',JSON.stringify(index));
+  for(const [id,b] of bodies)ok=wr('gn-p-'+id,JSON.stringify(b))&&ok;
+  svUI();
   if(!db||!uid){setSync('Auf diesem Gerät gespeichert · läuft offline');return}
   const ib=JSON.parse(JSON.stringify(index));
   cloudQ=cloudQ.then(async()=>{
@@ -447,6 +475,7 @@ function normFn(src){return String(src||'').trim().replace(/^[a-z]\s*\(\s*x\s*\)
 function fnOf(src){src=normFn(src);if(!src)return null;try{astOf(src)}catch(e){return null}const tb={rows:1,cols:1,cells:{A1:'='+src}};
   return x=>{VARX=x;vcache.delete(tb);let v;try{v=evalTable(tb).A1}finally{VARX=null}return typeof v==='number'?v:NaN}}
 function evalTable(tb){
+  if(exOn()){const ks=Object.keys(tb.cells||{});if(ks.some(k=>String(tb.cells[k])[0]==='=')){const c={};for(const k of ks)if(String(tb.cells[k])[0]!=='=')c[k]=tb.cells[k];return evalTable({...tb,cells:c})}}
   const hit=vcache.get(tb);if(hit)return hit;
   const memo={},stack=new Set();
   const num=v=>{if(isErr(v))throw v;if(v===null||v==='')return 0;if(typeof v==='boolean')return v?1:0;if(typeof v==='number')return v;const t=String(v).trim().replace(',','.');if(t!==''&&!isNaN(+t))return +t;throw ERR('#WERT!')};
@@ -525,13 +554,45 @@ function evalTable(tb){
 }
 function expectedVals(tb){const cells={...tb.cells};for(const k in tb.chk||{}){const c=tb.chk[k];if(c.f)cells[k]=c.f}return evalTable({rows:tb.rows,cols:tb.cols,cells})}
 function predOk(tb,p){const cells={...tb.cells};cells[ckey(tb.rows,0)]='='+p.replace(/^\?/,'');const v=evalTable({rows:tb.rows+1,cols:Math.max(1,tb.cols),cells})[ckey(tb.rows,0)];return v===true||(typeof v==='number'&&v!==0)}
+function parseNumStr(t){
+  t=t.replace(/[\s'’]/g,'');if(!/^\d[\d.,]*$/.test(t))return[];
+  const nc=(t.match(/,/g)||[]).length,nd=(t.match(/\./g)||[]).length;
+  if(nc&&nd){const dc=t.lastIndexOf(',')>t.lastIndexOf('.')?',':'.',th=dc===','?'.':',';const u=t.split(th).join('');if(u.split(dc).length>2)return[];return[+u.replace(dc,'.')]}
+  if(nc>1||nd>1){const sp=nc>1?',':'.',parts=t.split(sp);return parts.slice(1).every(p=>p.length===3)?[+parts.join('')]:[]}
+  if(nc===1)return[+t.replace(',','.')];
+  if(nd===1){const [a,b]=t.split('.');return b.length===3&&+a!==0?[+t,+(a+b)]:[+t]}
+  return[+t];
+}
+function parseAnswer(raw){
+  let t=String(raw??'').trim().replace(/[−–]/g,'-').replace(/[   ]/g,' ');
+  if(!t||t[0]==='=')return null;
+  const m=/^([+-]?)\s*(\d[\d\s.,'’]*?)\s*(?:\/\s*(\d[\d\s.,'’]*?))?\s*(%?)\s*([A-Za-zÄÖÜäöüßµΩ°€$][A-Za-zÄÖÜäöüßµΩ°€$²³\/·*^0-9 .]{0,11})?$/.exec(t);
+  if(!m)return null;
+  let c=parseNumStr(m[2]);if(m[3]!==undefined){const d=parseNumStr(m[3]);c=d.length&&d[0]!==0?c.map(x=>x/d[0]):[]}
+  if(m[1]==='-')c=c.map(x=>-x);
+  if(m[4])c=c.flatMap(x=>[x,x/100]);
+  c=c.filter(isFinite);return c.length?c:null;
+}
+function grade(u,e,dec){
+  const step=10**-dec,eps=1e-9*Math.max(1,Math.abs(e)),df=Math.abs(u-e);
+  if(df<=step/2+eps)return true;
+  if(df<=1.5*step+eps||df<=.001*Math.abs(e))return'a';
+  if(df<=.05*Math.abs(e))for(let j=0;j<=8;j++){const k=10**j;for(const v of[Math.round(e*k)/k,Math.trunc(e*k)/k])if(Math.abs(u-v)<=1e-9*Math.max(1,Math.abs(v))&&v!==0)return'a'}
+  return false;
+}
+const tbDec=tb=>Number.isInteger(tb.dec)?tb.dec:2;
 function checkTable(tb){
-  const exp=expectedVals(tb),usr=evalTable(tb),res={};let ok=0,n=0,open=0,total=0;
+  const norm={...tb.cells};for(const k in tb.chk||{}){const rw=tb.cells[k],pa=parseAnswer(rw);if(pa&&isNaN(+String(rw).trim().replace(',','.')))norm[k]=fmtIn(pa[0])}
+  const tbn={...tb,cells:norm},exp=expectedVals(tb),usr=evalTable(tbn),res={},dec=tbDec(tb);let ok=0,n=0,open=0,total=0,al=0;
   for(const k in tb.chk||{}){const c=tb.chk[k],e=exp[k],need=c.p?true:(e!==null&&e!==undefined&&e!==''&&!isErr(e));if(!need)continue;total++;
     const raw=tb.cells[k];if(raw==null||String(raw).trim()===''){if(c.o)total--;else open++;continue}n++;let good=false;const u=usr[k];
-    if(c.p)good=predOk(tb,c.p);else if(typeof e==='number'&&typeof u==='number')good=Math.abs(u-e)<=Math.max(.0051,Math.abs(e)*.001);else if(typeof e==='string')good=String(u??'').trim().toLowerCase()===e.trim().toLowerCase();
-    res[k]=good;if(good)ok++}
-  return{res,ok,n,open,total};
+    const cand=parseAnswer(raw)||(typeof u==='number'?[u]:[]);
+    if(c.p){good=cand.length?cand.some(v=>predOk({...tbn,cells:{...norm,[k]:fmtIn(v)}},c.p)):predOk(tbn,c.p);
+      if(!good&&c.f&&typeof e==='number'&&cand.some(v=>grade(v,e,dec)==='a'))good='a'}
+    else if(typeof e==='number'&&cand.length){for(const v of cand){const g=grade(v,e,dec);if(g===true){good=true;break}if(g==='a')good='a'}}
+    else if(typeof e==='string')good=String(u??'').trim().toLowerCase()===e.trim().toLowerCase();
+    res[k]=good;if(good===true)ok++;else if(good==='a')al++}
+  return{res,ok,n,open,total,al};
 }
 function shiftF(s,dr,dc){
   if(!s||s[0]!=='=')return s;let t;try{t=lex(s.slice(1))}catch(e){return s}
@@ -640,7 +701,7 @@ function drawTable(x,tb){
   if(tb.hd){x.fillStyle='#f5f6f8';x.fillRect(0,0,w,hh);x.fillRect(0,0,hw,h);x.fillStyle='#8a9099';x.font=`600 ${tb.rh*.32}px system-ui, -apple-system, sans-serif`;x.textAlign='center';x.textBaseline='middle';
     for(let c=0;c<tb.cols;c++)x.fillText(CN(c),hw+c*tb.cw+tb.cw/2,hh/2);for(let r=0;r<tb.rows;r++)x.fillText(String(r+1),hw/2,hh+r*tb.rh+tb.rh/2)}
   if(tb.h1){x.fillStyle='#f3eee3';x.fillRect(hw,hh,tb.cols*tb.cw,tb.rh)}
-  for(const k in tb.chk||{}){const c=k.charCodeAt(0)-65,r=+k.slice(1)-1;if(c>=tb.cols||r>=tb.rows)continue;const rs=tb.res&&k in tb.res?tb.res[k]:null;x.fillStyle=rs===true?'#e3f5e8':rs===false?'#fbe4e2':'#fff3c4';x.fillRect(hw+c*tb.cw,hh+r*tb.rh,tb.cw,tb.rh)}
+  for(const k in tb.chk||{}){const c=k.charCodeAt(0)-65,r=+k.slice(1)-1;if(c>=tb.cols||r>=tb.rows)continue;const rs=!exOn()&&tb.res&&k in tb.res?tb.res[k]:null;x.fillStyle=rs===true?'#e3f5e8':rs===false?'#fbe4e2':rs==='a'?'#ffe7c2':'#fff3c4';x.fillRect(hw+c*tb.cw,hh+r*tb.rh,tb.cw,tb.rh)}
   x.strokeStyle='#d3d8de';x.lineWidth=Math.max(.8,tb.rh*.022);x.beginPath();
   for(let c=0;c<=tb.cols;c++){x.moveTo(hw+c*tb.cw,0);x.lineTo(hw+c*tb.cw,h)}for(let r=0;r<=tb.rows;r++){x.moveTo(0,hh+r*tb.rh);x.lineTo(w,hh+r*tb.rh)}
   if(tb.hd){x.moveTo(0,0);x.lineTo(w,0);x.moveTo(0,0);x.lineTo(0,h)}x.stroke();
@@ -649,7 +710,7 @@ function drawTable(x,tb){
     const t=fmtV(val),cx=hw+c*tb.cw,cy=hh+r*tb.rh;x.save();x.beginPath();x.rect(cx,cy,tb.cw,tb.rh);x.clip();
     x.fillStyle=isErr(val)?'#d9372b':'#14171c';x.font=r===0&&tb.h1?fontOf(tb.f,tb.sz).replace(/^\d+/,'700'):fontOf(tb.f,tb.sz);const tw=x.measureText(t).width;
     handLine(x,t,tb.f,tb.sz,(tb.seed||1)+r*31+c*7,typeof val==='number'?cx+tb.cw-pad-tw:cx+pad,cy+(tb.rh-fs)/2,0);x.restore()}
-  for(const k in tb.res||{}){const c=k.charCodeAt(0)-65,r=+k.slice(1)-1;if(c>=tb.cols||r>=tb.rows)continue;x.save();x.font=`800 ${tb.rh*.42}px system-ui,-apple-system,sans-serif`;x.textAlign='left';x.textBaseline='top';x.fillStyle=tb.res[k]?'#1f9d55':'#d9372b';x.fillText(tb.res[k]?'✓':'✗',hw+c*tb.cw+tb.cw*.04,hh+r*tb.rh+tb.rh*.06);x.restore()}
+  if(!exOn())for(const k in tb.res||{}){const c=k.charCodeAt(0)-65,r=+k.slice(1)-1;if(c>=tb.cols||r>=tb.rows)continue;x.save();x.font=`800 ${tb.rh*.42}px system-ui,-apple-system,sans-serif`;x.textAlign='left';x.textBaseline='top';x.fillStyle=tb.res[k]==='a'?'#c27200':tb.res[k]?'#1f9d55':'#d9372b';x.fillText(tb.res[k]==='a'?'≈':tb.res[k]?'✓':'✗',hw+c*tb.cw+tb.cw*.04,hh+r*tb.rh+tb.rh*.06);x.restore()}
 }
 function bbox(it){
   if(it.t==='tbl'){const d=tdims(it);return[it.x,it.y,it.x+d.w,it.y+d.h]}
@@ -698,7 +759,7 @@ const redrawPid=pid=>redraw(pageEls.find(e=>e.pid===pid));
 /* ---------- library ---------- */
 const hsh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 const fmt=u=>u?new Date(u).toLocaleDateString('de-DE',{day:'numeric',month:'short'}):'neu';
-$('#newBtn').innerHTML=ico('plus')+'Neu';$('#pdfBtn').innerHTML=ico('pdf')+'PDF';
+$('#newBtn').innerHTML=ico('plus')+'Neu';$('#setBtn').innerHTML=ico('more')+'Einstellungen';$('#setBtn').onclick=()=>settingsDlg();$('#pdfBtn').innerHTML=ico('pdf')+'PDF';
 let folder='all',query='';
 function renderLib(){
   const fs=index.folders;if(folder!=='all'&&!fs.some(f=>f.id===folder))folder='all';
@@ -746,7 +807,7 @@ function closeSheet(){ov.style.display='none';onAct=null;card.className='card';c
 ov.addEventListener('click',e=>{if(busy)return;if(e.target===ov)return closeSheet();const b=e.target.closest('[data-a]');if(b&&onAct)onAct(b.dataset.a,b);else if(b&&b.dataset.a==='x')closeSheet()});
 ov.addEventListener('keydown',e=>{if(busy||tableEd)return;if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.tagName==='INPUT'&&onAct)onAct('ok')});
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
-const paperPick=sel=>`<div class="papers">${PAPERS.map(([k,l])=>`<button class="pp pp-${k}${k===sel?' on':''}" data-a="paper" data-v="${k}"><i></i>${l}</button>`).join('')}</div>`;
+const paperPick=sel=>`<div class="papers">${PAPERS.filter(([k])=>k!=='music'||ext('music')||sel==='music').map(([k,l])=>`<button class="pp pp-${k}${k===sel?' on':''}" data-a="paper" data-v="${k}"><i></i>${l}</button>`).join('')}</div>`;
 
 function newDlg(){
   let c=COVERS[index.nbs.length%COVERS.length],p='lined';
@@ -805,7 +866,7 @@ async function importPdf(f){
 
 /* ---------- editor ---------- */
 [['back','back'],['instBtn','ruler'],['undo','undo'],['redo','redo'],['addPg','plus'],['menu','more'],['zOut','minus'],['zIn','plus']].forEach(([i,k])=>$('#'+i).innerHTML=ico(k));
-$('#selBar').innerHTML=`<button class="act" data-s="play" id="sPlay">${ico('play')}Abspielen</button><button class="act" data-s="edit" id="sEdit">${ico('table')}Bearbeiten</button><button class="act" data-s="dup">${ico('copy')}Duplizieren</button><button class="act" data-s="hand">${ico('pencil')}Handschrift</button><button class="act red" data-s="del">${ico('trash')}Löschen</button><span class="sep" style="margin:0 2px"></span>`+INK.pen.map(c=>`<button class="sw" data-s="col" data-c="${c}" aria-label="Farbe ändern"><i style="--c:${c}"></i></button>`).join('');
+$('#selBar').innerHTML=`<button class="act" data-s="play" id="sPlay">${ico('play')}Abspielen</button><button class="act" data-s="edit" id="sEdit">${ico('table')}Bearbeiten</button><button class="act" data-s="dup">${ico('copy')}Duplizieren</button><button class="act" data-s="blk" id="sBlk">${ico('blk')}Als Baustein</button><button class="act" data-s="hand">${ico('pencil')}Handschrift</button><button class="act red" data-s="del">${ico('trash')}Löschen</button><span class="sep" style="margin:0 2px"></span>`+INK.pen.map(c=>`<button class="sw" data-s="col" data-c="${c}" aria-label="Farbe ändern"><i style="--c:${c}"></i></button>`).join('');
 const TOOLS=[['pen','Stift'],['marker','Textmarker'],['eraser','Radierer'],['lasso','Lasso'],['text','Text'],['hand','Verschieben']];
 function renderTools(){
   $('#tools').innerHTML=TOOLS.map(([k,l])=>`<button class="ic${k===tool?' on':''}" data-t="${k}" aria-label="${l}" title="${l}">${ico(k)}</button>`).join('');
@@ -813,7 +874,7 @@ function renderTools(){
   if(tool==='pen'||tool==='marker'||tool==='text'){
     o.innerHTML=INK[tool==='marker'?'marker':'pen'].map(c=>`<button class="sw${c===color[tool]?' on':''}" data-c="${c}" aria-label="Farbe"><i style="--c:${c}"></i></button>`).join('')+'<div class="sep"></div>'
      +WID[tool].map((w,i)=>`<button class="wd${i===wi[tool]?' on':''}" data-w="${i}" aria-label="Größe ${i+1}">${tool==='text'?`<span style="font-size:${[13,16,20][i]}px">A</span>`:`<i style="width:${(tool==='pen'?[5,8,12]:[7,11,15])[i]}px;height:${(tool==='pen'?[5,8,12]:[7,11,15])[i]}px"></i>`}</button>`).join('')
-     +(tool==='text'?'<div class="sep"></div>'+(k=>`<button class="wd fc on" data-f="${FKEYS[(FKEYS.indexOf(k)+1)%FKEYS.length]}" title="Schrift wechseln" style="font-family:${FONTS[k][2].replace(/"/g,"'")};font-weight:${FONTS[k][1]};font-size:${k==='caveat'?18:14}px">${FONTS[k][0]} ⇄</button>`)(tfont):'');
+     +(tool==='text'&&ext('hand')?'<div class="sep"></div>'+(k=>`<button class="wd fc on" data-f="${FKEYS[(FKEYS.indexOf(k)+1)%FKEYS.length]}" title="Schrift wechseln" style="font-family:${FONTS[k][2].replace(/"/g,"'")};font-weight:${FONTS[k][1]};font-size:${k==='caveat'?18:14}px">${FONTS[k][0]} ⇄</button>`)(tfont):'');
   }else if(tool==='eraser'){
     o.innerHTML=[['part','Teilweise'],['stroke','Ganzer Strich']].map(([k,l])=>`<button class="wd fc${k===emode?' on':''}" data-e="${k}">${l}</button>`).join('')+'<div class="sep"></div>'
       +ERW.map((w,i)=>`<button class="wd${i===ewi?' on':''}" data-ew="${i}" aria-label="Radierergröße ${i+1}"><i style="width:${[6,10,15][i]}px;height:${[6,10,15][i]}px;background:none;box-shadow:0 0 0 1.5px currentColor"></i></button>`).join('');
@@ -830,13 +891,13 @@ function openNb(id,at){
   const nb=index.nbs.find(n=>n.id===id);if(!nb)return;
   commitText();sel=null;hideSelBar();cur=nb;undo=[];redo=[];updUR();zoom=1;
   $('#lib').style.display='none';$('#ed').style.display='flex';$('#cnt').style.display='flex';$('#ttl').textContent=nb.title;
-  buildPages();pagesEl.scrollTop=0;if(at>0)goNow(at);
+  examUI(true);buildPages();pagesEl.scrollTop=0;if(at>0)goNow(at);
   if(db&&uid)for(const pid of nb.pages)col().doc('p-'+pid).get().then(s=>{
     if(!s.exists||dirty.has(pid))return;const o=s.data();
     if((+o.u||0)>getPage(pid).u){pages.set(pid,dec(o));LS.set('gn-p-'+pid,JSON.stringify(o));redrawPid(pid)}
   }).catch(()=>{});
 }
-function showLib(){if(inst)instOff();commitText();sel=null;hideSelBar();flush();cur=null;pageEls=[];pagesEl.innerHTML='';$('#ed').style.display='none';$('#cnt').style.display='none';$('#lib').style.display='block';renderLib()}
+function showLib(){examUI(false);if(inst)instOff();commitText();sel=null;hideSelBar();flush();cur=null;pageEls=[];pagesEl.innerHTML='';$('#ed').style.display='none';$('#cnt').style.display='none';$('#lib').style.display='block';renderLib()}
 $('#back').onclick=showLib;
 function buildPages(){
   sel=null;hideSelBar();
@@ -877,8 +938,8 @@ pagesEl.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventD
 
 $('#addPg').onclick=()=>{
   commitText();
-  sheet(`<h3>Einfügen</h3><button class="li" data-a="scan">${ico('scan')}Arbeitsblatt scannen</button><button class="li" data-a="pg">${ico('paper')}Neue Seite</button><button class="li" data-a="img">${ico('img')}Bild</button><button class="li" data-a="tbl">${ico('table')}Tabelle mit Formeln</button>${aiReady()||window.__pwa?`<button class="li" data-a="ai">${ico('table')}Tabellen zu den Aufgaben (KI)</button>`:''}<button class="li" data-a="fn">${ico('chart')}Funktionsgraph</button>${canRec()?`<button class="li" data-a="rec">${ico('mic')}Audioaufnahme</button>`:''}`,a=>{
-    closeSheet();if(a==='scan')$('#fScan').click();if(a==='pg')addPage();if(a==='img')$('#fImg').click();if(a==='tbl')tplPicker();if(a==='ai')makeTables();if(a==='fn')insertChart(pageEls[curIdx],{});if(a==='rec')startRec()});
+  sheet(`<h3>Einfügen</h3><button class="li" data-a="scan">${ico('scan')}Arbeitsblatt scannen</button><button class="li" data-a="pg">${ico('paper')}Neue Seite</button><button class="li" data-a="img">${ico('img')}Bild</button><button class="li" data-a="tbl">${ico('table')}${exOn()?'Leere Tabelle':'Tabelle mit Formeln'}</button>${!exOn()&&(aiReady()||window.__pwa)?`<button class="li" data-a="ai">${ico('table')}Tabellen zu den Aufgaben (KI)</button>`:''}${exOn()?'':`<button class="li" data-a="fn">${ico('chart')}Funktionsgraph</button>`}${canRec()?`<button class="li" data-a="rec">${ico('mic')}Audioaufnahme</button>`:''}`,a=>{
+    closeSheet();if(a==='scan')$('#fScan').click();if(a==='pg')addPage();if(a==='img')$('#fImg').click();if(a==='tbl'){if(exOn())insertTable(tplList().find(t=>t.name==='Leer'));else tplPicker()}if(a==='ai'&&!exOn())makeTables();if(a==='fn'&&!exOn())insertChart(pageEls[curIdx],{});if(a==='rec')startRec()});
 };
 function addPage(){
   structUndo();const prev=getPage(cur.pages[curIdx]),pid=rid();
@@ -887,7 +948,7 @@ function addPage(){
 }
 
 /* ---------- selection ---------- */
-function showSelBar(){$('#selBar').style.display='flex';$('#sPlay').style.display=sel&&sel.items.length===1&&sel.items[0].t==='audio'?'flex':'none';$('#sEdit').style.display=sel&&sel.items.length===1&&(sel.items[0].t==='tbl'||sel.items[0].t==='chart')?'flex':'none'}
+function showSelBar(){$('#selBar').style.display='flex';$('#selBar [data-s=hand]').style.display=ext('hand')?'flex':'none';$('#sPlay').style.display=sel&&sel.items.length===1&&sel.items[0].t==='audio'?'flex':'none';$('#sEdit').style.display=sel&&sel.items.length===1&&(sel.items[0].t==='tbl'||sel.items[0].t==='chart')?'flex':'none'}
 function hideSelBar(){$('#selBar').style.display='none'}
 function setSel(pe,items){sel={pe,items,box:padBox(union(items))};redraw(pe);showSelBar()}
 function clearSel(){if(!sel)return;const pe=sel.pe;sel=null;redraw(pe);hideSelBar()}
@@ -904,10 +965,12 @@ function inSel(it,poly){if(isInk(it)){let n=0;for(const p of it.pts)if(pip(p[0],
 function selAction(kind,c){
   if(!sel)return;if(kind==='play'){playAudio(sel.items[0]);return}
   if(kind==='edit'){const it=sel.items[0];if(it.t==='tbl')openTable(sel.pe,it);else if(it.t==='chart')openChart(sel.pe,it);return}
+  if(kind==='blk'){saveBlockDlg(sel.items);return}
   const pe=sel.pe,pg=getPage(pe.pid),before=pg.s.slice();
   if(kind==='del'){pg.s=pg.s.filter(x=>!sel.items.includes(x));sel=null;hideSelBar()}
   else if(kind==='dup'){const cl=sel.items.map(it=>xform(it,1,0,0,30,30));pg.s=pg.s.concat(cl);sel={pe,items:cl,box:padBox(union(cl))}}
   else if(kind==='hand'){
+    if(!ext('hand'))return;
     if(!sel.items.some(it=>it.t==='text'||it.t==='tbl')){toast('Nur getippter Text und Tabellen lassen sich umwandeln');return}
     const s=pg.s.slice();sel.items=sel.items.map(it=>{if(it.t!=='text'&&it.t!=='tbl')return it;const nf=FKEYS[(FKEYS.indexOf(it.f||'sans')+1)%FKEYS.length];const n={...it,...(it.cells?{cells:{...it.cells}}:{}),f:nf,seed:it.seed||((Math.random()*1e9)>>>0)};s[s.indexOf(it)]=n;return n});
     pg.s=s;sel.box=padBox(union(sel.items));toast('Schrift: '+FONTS[sel.items.find(it=>it.t==='text'||it.t==='tbl').f][0]);
@@ -916,6 +979,100 @@ function selAction(kind,c){
   commitUndo(pe.pid,before);redraw(pe);
 }
 $('#selBar').onclick=e=>{const b=e.target.closest('[data-s]');if(b)selAction(b.dataset.s,b.dataset.c)};
+
+/* ---------- settings ---------- */
+function settingsDlg(){
+  const o=(()=>{try{return JSON.parse(LS.get('gn-extras')||'{}')||{}}catch(e){return{}}})();
+  sheet(`<h3>Einstellungen</h3><label>Extras</label><p class="hint" style="margin-top:0">Zusatzfunktionen, die du nicht jeden Tag brauchst. Alles ist aus, bis du es einschaltest. Bereits Gespeichertes (z. B. alte Aufnahmen) bleibt erhalten.</p>
+  ${EXTRAS.map(([k,l,d])=>`<button class="li" data-a="t" data-v="${k}"><span style="flex:1;text-align:left">${l}<small style="display:block;color:var(--mut);font-size:12px;font-weight:400">${d}</small></span><span class="tg${o[k]?' on':''}"></span></button>`).join('')}
+  <div class="acts"><button class="btn" data-a="x">Fertig</button></div>`,(a,b)=>{
+    if(a==='x')return closeSheet();
+    if(a==='t'){o[b.dataset.v]=!o[b.dataset.v];LS.set('gn-extras',JSON.stringify(o));b.querySelector('.tg').classList.toggle('on',!!o[b.dataset.v]);if(cur)renderTools();if(sel)showSelBar()}});
+}
+
+/* ---------- exam mode ---------- */
+const exOn=()=>!!(cur&&cur.exam&&cur.exam.on);
+let exT=0,exWarned=false;
+function examUI(show){
+  const on=show&&exOn();document.body.classList.toggle('exam',on);const t=$('#exTape');clearInterval(exT);
+  if(!on){t.classList.add('hid');return}
+  t.classList.remove('hid');
+  const tick=()=>{const e=cur&&cur.exam;if(!e)return;let txt='Klausur-Modus';
+    if(e.end){const ms=e.end-Date.now();if(ms>0){const m=Math.floor(ms/6e4),s2=Math.floor(ms/1e3)%60;txt+=` · noch ${m}:${String(s2).padStart(2,'0')}`}else{txt+=' · Zeit ist um';if(!exWarned){exWarned=true;toast('Die Zeit ist um.');try{navigator.vibrate&&navigator.vibrate(300)}catch(_){}}}}
+    t.textContent=txt};
+  tick();if(cur.exam.end)exT=setInterval(tick,1000);
+}
+function examApply(){vcacheReset();examUI(true);pageEls.forEach(pe=>{if(pe.live)redraw(pe)});if(sel)showSelBar()}
+function examStartDlg(){
+  sheet(`<h3>Klausur-Modus</h3><p class="hint">Für dieses Notizbuch werden Tabellen-Formeln, Prüfen, Tipp, Lösung, Vorlagen, Bausteine, Funktionsgraphen und KI ausgeblendet. Stift, Radierer, Lineal und Geodreieck bleiben. Prüfen geht erst wieder, wenn du den Modus beendest.</p>
+  <label>Timer</label><div class="row"><button class="chip" data-a="go" data-v="0">Ohne Timer</button><button class="chip" data-a="go" data-v="45">45 Minuten</button><button class="chip" data-a="go" data-v="90">90 Minuten</button></div>
+  <div class="acts"><button class="btn ghost" data-a="x">Abbrechen</button></div>`,(a,b)=>{
+    if(a==='x')return closeSheet();
+    if(a==='go'){const m=+b.dataset.v;commitText();clearSel();cur.exam={on:true,end:m?Date.now()+m*6e4:0};exWarned=false;cur.u=Date.now();idxChanged();closeSheet();examApply();toast('Klausur-Modus an'+(m?` – ${m} Minuten`:''))}});
+}
+function examEndDlg(){
+  const late=cur.exam&&cur.exam.end&&Date.now()<cur.exam.end;
+  sheet(`<h3>Klausur beenden?</h3><p class="hint">${late?'Die Zeit läuft noch. ':''}Danach sind Prüfen, Tipps, Formeln und alle Hilfen wieder da.</p><div class="acts"><button class="btn ghost" data-a="x">Weiterschreiben</button><button class="btn" data-a="ok">Klausur beenden</button></div>`,a=>{
+    if(a==='ok'){delete cur.exam;cur.u=Date.now();idxChanged();closeSheet();examApply();toast('Klausur beendet – jetzt kannst du prüfen')}else closeSheet()});
+}
+$('#exTape').onclick=examEndDlg;
+
+/* ---------- formula blocks ---------- */
+const BCATS=['Mathe','BWL','Physik'];
+function getBlocks(){try{const a=JSON.parse(LS.get('gn-blocks')||'[]');return Array.isArray(a)?a.filter(b=>b&&okId(b.id)&&Array.isArray(b.s)).map(b=>({id:b.id,name:String(b.name||'Baustein').slice(0,60),cat:BCATS.includes(b.cat)?b.cat:'Mathe',u:+b.u||0,s:b.s})):[]}catch(e){return[]}}
+function putBlocks(a){const ok=LS.set('gn-blocks',JSON.stringify(a));if(!ok)toast('Baustein konnte nicht gespeichert werden – Speicher voll?');return ok}
+function blockItems(b){return b.s.map(decI).filter(Boolean)}
+let blkCat='Mathe';
+function saveBlockDlg(items){
+  const its=items.filter(it=>it.t!=='chart'&&it.t!=='audio');
+  if(!its.length){toast('Diagramme und Aufnahmen können keine Bausteine sein');return}
+  const catChips=()=>BCATS.map(c=>`<button class="chip${c===blkCat?' on':''}" data-a="cat" data-v="${c}">${c}</button>`).join('');
+  sheet(`<h3>Als Baustein speichern</h3><label for="bn">Name</label><input type="text" id="bn" maxlength="60" placeholder="z. B. Mitternachtsformel"><label>Kategorie</label><div class="row" id="bcats">${catChips()}</div>
+  ${its.length<items.length?'<p class="hint" style="margin-top:10px">Diagramme und Aufnahmen werden nicht mitgespeichert.</p>':''}<div class="acts"><button class="btn ghost" data-a="x">Abbrechen</button><button class="btn" data-a="ok">Speichern</button></div>`,(a,b)=>{
+    if(a==='cat'){blkCat=b.dataset.v;$('#bcats').innerHTML=catChips();return}
+    if(a==='x')return closeSheet();
+    if(a==='ok'){const name=$('#bn').value.trim();if(!name){$('#bn').focus();toast('Bitte einen Namen eingeben');return}
+      const bx=union(its),s=its.map(it=>encI(xform(it,1,0,0,-bx[0],-bx[1])));
+      const all=getBlocks();all.push({id:rid(),name,cat:blkCat,u:Date.now(),s});
+      if(putBlocks(all)){closeSheet();toast('Baustein „'+name+'“ gespeichert')}}});
+}
+function blockThumb(cv,b){
+  const its=blockItems(b),bx=union(its),bw=Math.max(1,bx[2]-bx[0]),bh=Math.max(1,bx[3]-bx[1]),dpr=Math.min(devicePixelRatio||1,2),cw=150,ch=90,k=Math.min((cw-12)/bw,(ch-12)/bh,1.2);
+  cv.width=cw*dpr;cv.height=ch*dpr;cv.style.width=cw+'px';cv.style.height=ch+'px';
+  const x=cv.getContext('2d');x.setTransform(dpr*k,0,0,dpr*k,dpr*((cw-bw*k)/2-bx[0]*k),dpr*((ch-bh*k)/2-bx[1]*k));
+  drawPg={paper:'blank',s:its};for(const it of its)drawItem(x,it);drawPg=null;
+}
+function blockSheet(){
+  if(exOn())return;
+  commitText();const all=getBlocks(),cats=['Alle',...BCATS];let cat=blkSheetCat;
+  const list=()=>{const a=all.filter(b=>cat==='Alle'||b.cat===cat).sort((p,q)=>p.name.localeCompare(q.name,'de'));
+    return a.length?`<div class="bgrid">${a.map(b=>`<div class="btile"><button class="bins" data-a="ins" data-v="${b.id}"><canvas data-th="${b.id}"></canvas><span>${esc(b.name)}</span><small>${b.cat}</small></button><button class="ic bmore" data-a="more" data-v="${b.id}" aria-label="Baustein bearbeiten">${ico('more')}</button></div>`).join('')}</div>`
+      :`<p class="hint" style="margin-top:12px">${all.length?'In dieser Kategorie gibt es noch keine Bausteine.':'Noch keine Bausteine. Kreise mit dem Lasso eine Formel ein und tippe unten auf „Als Baustein“.'}</p>`};
+  const paint=()=>{$('#bl').innerHTML=list();card.querySelectorAll('[data-th]').forEach(cv=>{const b=all.find(x=>x.id===cv.dataset.th);if(b)blockThumb(cv,b)});card.querySelectorAll('.bcat').forEach(c=>c.classList.toggle('on',c.dataset.v===cat))};
+  sheet(`<div class="tbh"><h3 style="margin:0">Bausteine</h3><button class="btn ghost" data-a="x">Schließen</button></div><div class="row">${cats.map(c=>`<button class="chip bcat" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div><div id="bl"></div>`,(a,b)=>{
+    if(a==='x')return closeSheet();
+    if(a==='cat'){cat=blkSheetCat=b.dataset.v;paint();return}
+    const bl=all.find(x=>x.id===b.dataset.v);if(!bl)return;
+    if(a==='ins'){closeSheet();insertBlock(bl);return}
+    if(a==='more')sheet(`<h3>${esc(bl.name)}</h3><button class="li" data-a="ren">${ico('pencil')}Umbenennen</button>${BCATS.filter(c=>c!==bl.cat).map(c=>`<button class="li" data-a="mv" data-v="${c}">${ico('folder')}Nach „${c}“ verschieben</button>`).join('')}<button class="li red" data-a="del">${ico('trash')}Löschen</button>`,(a2,b2)=>{
+      const cur2=getBlocks(),it=cur2.find(x=>x.id===bl.id);if(!it)return closeSheet();
+      if(a2==='ren'){nameDlg('Baustein umbenennen',it.name,n=>{it.name=n;putBlocks(cur2);setTimeout(blockSheet,0)});return}
+      if(a2==='mv'){it.cat=b2.dataset.v;putBlocks(cur2);closeSheet();blockSheet();return}
+      if(a2==='del'){sheet(`<h3>„${esc(it.name)}“ löschen?</h3><p class="hint">Der Baustein verschwindet aus dem Fach. Schon eingefügte Kopien bleiben auf den Seiten.</p><div class="acts"><button class="btn ghost" data-a="x">Abbrechen</button><button class="btn red" data-a="ok">Löschen</button></div>`,a3=>{if(a3==='ok'){putBlocks(getBlocks().filter(x=>x.id!==it.id));toast('Baustein gelöscht');closeSheet();blockSheet()}else{closeSheet();blockSheet()}})}});
+  });
+  card.classList.add('wide');paint();
+}
+let blkSheetCat='Alle';
+function insertBlock(b){
+  if(!cur)return;const pe=pageEls[curIdx];if(!pe)return;if(!pe.live)ensure(pe);
+  let its=blockItems(b);if(!its.length)return;const bx=union(its),bw=bx[2]-bx[0],bh=bx[3]-bx[1],f=Math.min(1,(W-60)/bw,(H-60)/bh);
+  const r=pe.cv.getBoundingClientRect(),pr=pagesEl.getBoundingClientRect(),cy=(pr.top+pr.height/2-r.top)*W/r.width,cx=(pr.left+pr.width/2-r.left)*W/r.width;
+  const x0=Math.max(20,Math.min(W-bw*f-20,cx-bw*f/2)),y0=Math.max(20,Math.min(H-bh*f-20,cy-bh*f/2));
+  its=its.map(it=>{const n=xform(it,f,bx[0],bx[1],x0-bx[0],y0-bx[1]);if(n.t==='tbl')n.id=rid();return n});
+  const pg=getPage(pe.pid),before=pg.s.slice();pg.s=pg.s.concat(its);commitUndo(pe.pid,before);
+  setTool('lasso');setSel(pe,its);toast('„'+b.name+'“ eingefügt – ziehen zum Verschieben, Ecke zum Skalieren');
+}
+$('#blkBtn').innerHTML=ico('blk');$('#blkBtn').onclick=blockSheet;
 
 /* ---------- table editor ---------- */
 function tplList(){
@@ -937,11 +1094,11 @@ function tplList(){
         ...rowsC('E',6,4,r=>`=WENN(A${r}="";"";WENN($B$3="Kapital";($B$1-SUMME($C$6:$C$9)-SUMME($D$6:$D$9))*B${r}/SUMME($B$6:$B$9);($B$1-SUMME($C$6:$C$9)-SUMME($D$6:$D$9))/ANZAHL2($A$6:$A$9)))`,'Vom Gewinn erst alle Vorab-Beträge und alle Zinsen abziehen. Der Rest wird nach Köpfen gleich oder nach Kapital im Verhältnis der Einlagen verteilt.'),
         ...rowsC('F',6,4,r=>`=WENN(A${r}="";"";C${r}+D${r}+E${r})`,'Alles zusammen, was diese Person bekommt.'),F10:C('=SUMME(F6:F9)','Zur Kontrolle: Die Summe muss den Gewinn ergeben.')}},
     {name:'Gleichung prüfen',desc:'Gleichung eintragen (z. B. 3x + 5 und 20), selbst lösen – die App setzt deine Lösung ein',cols:2,rows:5,cw:330,h1:true,cells:{A1:'Linke Seite (mit x)',A2:'Rechte Seite',A4:'Deine Lösung x =',A5:'Zweite Lösung (falls es eine gibt)'},
-      chk:{B4:P('?ABS(WERTBEI(B1;B4)-WERTBEI(B2;B4))<0,005*(1+ABS(WERTBEI(B1;B4)))','','Bring alles mit x auf eine Seite und die Zahlen auf die andere. Probe: einsetzen, links = rechts?'),B5:{...P('?ABS(WERTBEI(B1;B5)-WERTBEI(B2;B5))<0,005*(1+ABS(WERTBEI(B1;B5)))','','Nur bei quadratischen oder höheren Gleichungen.'),o:true}}},
+      chk:{B4:P('?ABS(WERTBEI(B1;B4)-WERTBEI(B2;B4))<0,005*(1+ABS(WERTBEI(B1;B4)))','','Bring alles mit x auf eine Seite und die Zahlen auf die andere. Probe: einsetzen, links = rechts?'),B5:{...P('?UND(ABS(WERTBEI(B1;B5)-WERTBEI(B2;B5))<0,005*(1+ABS(WERTBEI(B1;B5)));ABS(B5-B4)>0,001*(1+ABS(B4)))','','Nur bei quadratischen oder höheren Gleichungen.'),o:true}}},
     {name:'Quadratische Gleichung',desc:'ax² + bx + c = 0: Diskriminante, Anzahl Lösungen, x₁ und x₂',cols:2,rows:9,cw:330,h1:true,cells:{A1:'ax² + bx + c = 0',A2:'a',A3:'b',A4:'c',A6:'Diskriminante D',A7:'Anzahl Lösungen',A8:'x₁',A9:'x₂'},
       chk:{B6:C('=B3^2-4*B2*B4','D = b² − 4·a·c'),B7:C('=WENN(B3^2-4*B2*B4>0;2;WENN(B3^2-4*B2*B4=0;1;0))','D > 0: zwei · D = 0: eine · D < 0: keine Lösung'),
         B8:P('?ABS(B2*B8^2+B3*B8+B4)<0,01*(1+ABS(B3*B8)+ABS(B4)+ABS(B2*B8^2))','=(-B3+WURZEL(B3^2-4*B2*B4))/(2*B2)','Mitternachtsformel – oder p-q-Formel, wenn du vorher durch a teilst.'),
-        B9:P('?ABS(B2*B9^2+B3*B9+B4)<0,01*(1+ABS(B3*B9)+ABS(B4)+ABS(B2*B9^2))','=(-B3-WURZEL(B3^2-4*B2*B4))/(2*B2)','Die zweite Lösung mit dem anderen Vorzeichen vor der Wurzel.')}},
+        B9:P('?UND(ABS(B2*B9^2+B3*B9+B4)<0,01*(1+ABS(B3*B9)+ABS(B4)+ABS(B2*B9^2));ODER(ABS(B3^2-4*B2*B4)<0,000001;ABS(B9-B8)>0,001*(1+ABS(B8))))','=(-B3-WURZEL(B3^2-4*B2*B4))/(2*B2)','Die zweite Lösung mit dem anderen Vorzeichen vor der Wurzel.')}},
     {name:'Gerade durch 2 Punkte',desc:'Steigung m und y-Achsenabschnitt b aus zwei Punkten',cols:3,rows:6,cw:230,h1:true,cells:{B1:'x',C1:'y',A2:'Punkt P',A3:'Punkt Q',A5:'Steigung m',A6:'Achsenabschnitt b'},
       chk:{B5:C('=(C3-C2)/(B3-B2)','Wie viel ändert sich y, wenn x sich ändert? Δy durch Δx.'),B6:C('=C2-(C3-C2)/(B3-B2)*B2','Setz einen Punkt und m in y = m·x + b ein und stell nach b um.')}},
     {name:'Flächen & Umfang',desc:'Rechteck, Kreis, Dreieck, Trapez',cols:2,rows:21,cw:330,h1:true,cells:{A1:'Rechteck',A2:'Länge a',A3:'Breite b',A4:'Fläche A = ?',A5:'Umfang U = ?',A7:'Kreis',A8:'Radius r',A9:'Fläche A = ?',A10:'Umfang U = ?',A12:'Dreieck',A13:'Grundseite g',A14:'Höhe h',A15:'Fläche A = ?',A17:'Trapez',A18:'Seite a',A19:'Seite c (parallel zu a)',A20:'Höhe h',A21:'Fläche A = ?'},
@@ -994,11 +1151,11 @@ function openTable(pe,item){
   const tb=JSON.parse(JSON.stringify(item));
   let ar=0,ac=0,fr=0,fc=0,drag=null,fillT=null,refA=null,refPos=null,tds=[];
   sheet(`<div class="tbh"><h3 style="margin:0">Tabelle</h3><button class="btn" data-a="x">Fertig</button></div>
-  ${Object.keys(tb.chk||{}).length?'<div class="tbt lrn"><button class="tb pr" data-a="chk">✓ Prüfen</button><button class="tb" data-a="tip">Tipp</button><button class="tb" data-a="sol">Lösung</button></div><p class="hint" id="tline">Werte aus deiner Aufgabe eintragen, Ergebnis in die gelben Felder – dann „Prüfen“.</p>':''}
+  ${Object.keys(tb.chk||{}).length?'<div class="tbt lrn"><button class="tb pr" data-a="chk">✓ Prüfen</button><button class="tb" data-a="tip">Tipp</button><button class="tb" data-a="sol">Lösung</button><button class="tb" data-a="dec" id="tdec" title="Auf wie viele Nachkommastellen gerundet wird"></button></div><p class="hint" id="tline">Werte aus deiner Aufgabe eintragen, Ergebnis in die gelben Felder – dann „Prüfen“.</p>':''}
   <div class="fbar"><span id="cref">A1</span><input id="fx" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Zahl, Text oder =Formel" aria-label="Zellinhalt"></div>
   <div class="tbt"><button class="tb" data-a="sum">Σ Summe</button><button class="tb" data-a="chart">Diagramm</button><button class="tb" data-a="fd">Ausfüllen ↓</button><button class="tb" data-a="fr">Ausfüllen →</button><button class="tb" data-a="clr">Leeren</button><span class="sep"></span>
   <button class="tb" data-a="ar">+ Zeile</button><button class="tb" data-a="dr">− Zeile</button><button class="tb" data-a="ac">+ Spalte</button><button class="tb" data-a="dc">− Spalte</button><span class="sep"></span>
-  <button class="tb" data-a="font" id="tfb"></button><button class="tb" data-a="hd" id="thd"></button><button class="tb" data-a="h1" id="th1"></button></div>
+  ${ext('hand')?'<button class="tb" data-a="font" id="tfb"></button>':''}<button class="tb" data-a="hd" id="thd"></button><button class="tb" data-a="h1" id="th1"></button></div>
   <div class="gwrap" id="gw"></div>
   <details class="fh"><summary>Formeln &amp; Funktionen</summary>
   <p>Formeln beginnen mit <code>=</code>, z. B. <code>=A1*2+B1</code>, <code>=A2^2</code>, <code>=WURZEL(B3)</code>. Argumente mit <code>;</code> trennen, Kommazahlen mit Komma: <code>=RUNDEN(A1;2)</code>.</p>
@@ -1009,18 +1166,20 @@ function openTable(pe,item){
   const gw=$('#gw'),fx=$('#fx'),dot=document.createElement('div');dot.className='fdot';dot.title='Zum Ausfüllen ziehen';
   const rng=()=>({r0:Math.min(ar,fr),r1:Math.max(ar,fr),c0:Math.min(ac,fc),c1:Math.max(ac,fc)});
   if(!tb.chk)tb.chk={};if(!tb.res)tb.res={};
+  let lastJ=JSON.stringify(tb);edDraft=()=>{const pg=getPage(pe.pid);return pg.s.includes(item)?{pid:pe.pid,s:pg.s.map(x=>x===item?tb:x)}:null};
   const setCell=(r,c,v)=>{const k=ckey(r,c);if(tb.res)delete tb.res[k];if(v===''||v==null)delete tb.cells[k];else tb.cells[k]=String(v).slice(0,500)};
   const tline=t=>{const el=$('#tline');if(el)el.textContent=t};
+  const decUI=()=>{const el=$('#tdec');if(el)el.textContent='Runden: '+tbDec(tb)+(tbDec(tb)===1?' Stelle':' Stellen')};
   function build(){
     let h='<table class="gt"><thead><tr><th class="corner"></th>';for(let c=0;c<tb.cols;c++)h+=`<th>${CN(c)}</th>`;h+='</tr></thead><tbody>';
     for(let r=0;r<tb.rows;r++){h+=`<tr><th>${r+1}</th>`;for(let c=0;c<tb.cols;c++)h+=`<td data-r="${r}" data-c="${c}"></td>`;h+='</tr>'}
     gw.innerHTML=h+'</tbody></table>';tds=[];gw.querySelectorAll('tbody tr').forEach(tr=>tds.push([...tr.querySelectorAll('td')]));
     ar=Math.min(ar,tb.rows-1);fr=Math.min(fr,tb.rows-1);ac=Math.min(ac,tb.cols-1);fc=Math.min(fc,tb.cols-1);
-    $('#tfb').textContent='Schrift: '+FONTS[tb.f][0];$('#thd').textContent='Spaltenköpfe: '+(tb.hd?'an':'aus');$('#th1').textContent='1. Zeile fett: '+(tb.h1?'an':'aus');vals();selUI(true);
+    if($('#tfb'))$('#tfb').textContent='Schrift: '+FONTS[tb.f][0];$('#thd').textContent='Spaltenköpfe: '+(tb.hd?'an':'aus');$('#th1').textContent='1. Zeile fett: '+(tb.h1?'an':'aus');decUI();vals();selUI(true);
   }
   function vals(){
-    vcache.delete(tb);const v=evalTable(tb);
-    for(let r=0;r<tb.rows;r++)for(let c=0;c<tb.cols;c++){const x=v[ckey(r,c)],td=tds[r][c];td.textContent=fmtV(x);td.classList.toggle('n',typeof x==='number');td.classList.toggle('er',isErr(x));td.classList.toggle('h1',r===0&&!!tb.h1);const ck=ckey(r,c),hc=!!(tb.chk&&tb.chk[ck]),rs=hc&&tb.res&&ck in tb.res?tb.res[ck]:null;td.classList.toggle('ans',hc&&rs===null);td.classList.toggle('ok',rs===true);td.classList.toggle('bad',rs===false)}
+    vcache.delete(tb);const v=evalTable(tb);{const j=JSON.stringify(tb);if(j!==lastJ){lastJ=j;liveChg(pe.pid)}}
+    for(let r=0;r<tb.rows;r++)for(let c=0;c<tb.cols;c++){const x=v[ckey(r,c)],td=tds[r][c];td.textContent=fmtV(x);td.classList.toggle('n',typeof x==='number');td.classList.toggle('er',isErr(x));td.classList.toggle('h1',r===0&&!!tb.h1);const ck=ckey(r,c),hc=!!(tb.chk&&tb.chk[ck]),rs=hc&&!exOn()&&tb.res&&ck in tb.res?tb.res[ck]:null;if(exOn()&&String(tb.cells[ck]??'')[0]==='='){td.textContent='Formel aus';td.classList.add('er')}td.classList.toggle('ans',hc&&rs===null);td.classList.toggle('ok',rs===true);td.classList.toggle('bad',rs===false);td.classList.toggle('alm',rs==='a')}
     const R=rng();tds[R.r1][R.c1].appendChild(dot);
   }
   function selUI(upd){
@@ -1072,9 +1231,11 @@ function openTable(pe,item){
     setTimeout(()=>{fx.focus();try{fx.setSelectionRange(refPos[1],refPos[1])}catch(_){}},0);
   }
   function act(a){
+    if(exOn()&&['chk','tip','sol','dec','sum','chart','fd','fr'].includes(a)){toast('Im Klausur-Modus ausgeschaltet');return}
     if(a==='x')return closeSheet();
     if(a==='chart'){const ref=tb;closeSheet();setTimeout(()=>insertChartFor(pe,ref),0);return}
-    if(a==='chk'){const R=checkTable(tb);tb.res=R.res;vals();selUI();tline(R.total===0?'Trag zuerst die Werte aus deiner Aufgabe ein.':R.n===0?'Noch nichts zum Prüfen – trag deine Ergebnisse in die gelben Felder ein.':R.ok===R.total?'Alles richtig! ✓':`${R.ok} von ${R.total} richtig`+(R.open?` · ${R.open} noch offen`:'')+(R.n>R.ok?' – rote Felder nochmal versuchen.':''));return}
+    if(a==='chk'){const R=checkTable(tb);tb.res=R.res;vals();selUI();tline(R.total===0?'Trag zuerst die Werte aus deiner Aufgabe ein.':R.n===0?'Noch nichts zum Prüfen – trag deine Ergebnisse in die gelben Felder ein.':R.ok===R.total?'Alles richtig! ✓':(R.al?'Fast – prüf die Rundung. ':'')+`${R.ok} von ${R.total} richtig`+(R.al?` · ${R.al} fast`:'')+(R.open?` · ${R.open} noch offen`:'')+(R.n>R.ok+R.al?' – rote Felder nochmal versuchen.':''));return}
+    if(a==='dec'){tb.dec=(tbDec(tb)+1)%5;if(Object.keys(tb.res).length){tb.res=checkTable(tb).res}vals();decUI();return}
     if(a==='tip'||a==='sol'){let k=ckey(ar,ac);if(!tb.chk[k]){const R=checkTable(tb),exp=expectedVals(tb);k=Object.keys(tb.chk).find(q=>R.res[q]!==true&&(tb.chk[q].p||(exp[q]!==''&&exp[q]!=null&&!isErr(exp[q]))));if(!k){tline('Alles erledigt – oder markiere ein gelbes Feld.');return}const m=/^([A-Z])(\d+)$/.exec(k);go(+m[2]-1,m[1].charCodeAt(0)-65)}
       const c=tb.chk[k];
       if(a==='tip'){tline('Tipp zu '+k+': '+(c.h||'Überleg, welche Werte du brauchst und wie sie zusammenhängen.'));return}
@@ -1120,8 +1281,8 @@ function openTable(pe,item){
     if(document.activeElement===fx)return;
     const k=e.key,m=e.ctrlKey||e.metaKey;
     if(k==='Escape'){e.preventDefault();closeSheet();return}
-    if(m&&k.toLowerCase()==='d'){e.preventDefault();fillBtn('d');return}
-    if(m&&k.toLowerCase()==='r'){e.preventDefault();fillBtn('r');return}
+    if(m&&k.toLowerCase()==='d'){e.preventDefault();if(!exOn())fillBtn('d');return}
+    if(m&&k.toLowerCase()==='r'){e.preventDefault();if(!exOn())fillBtn('r');return}
     const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1],Enter:[1,0],Tab:[0,1]}[k];
     if(mv&&!m){e.preventDefault();if(e.shiftKey&&k.startsWith('Arrow'))go(fr+mv[0],fc+mv[1],true);else go(ar+mv[0],ac+mv[1]);return}
     if((k==='Delete'||k==='Backspace')&&!m){e.preventDefault();act('clr');return}
@@ -1129,7 +1290,7 @@ function openTable(pe,item){
     if(k.length===1&&!m&&!e.altKey){e.preventDefault();fx.focus();fx.value=k;setCell(ar,ac,k);vals()}
   };
   onClose=()=>{
-    tableEd=null;const pg=getPage(pe.pid),i=pg.s.indexOf(item);if(i<0)return;
+    tableEd=null;edDraft=null;const pg=getPage(pe.pid),i=pg.s.indexOf(item);if(i<0)return;
     if(JSON.stringify(tb)===JSON.stringify(item))return;
     const before=pg.s.slice(),s=pg.s.slice();s[i]=tb;pg.s=s;
     if(sel&&sel.items.includes(item)){sel.items=sel.items.map(x=>x===item?tb:x);sel.box=padBox(union(sel.items))}
@@ -1151,6 +1312,7 @@ function insertChartFor(pe,tb){
   insertChart(pe,{mode:'tbl',tid:tb.id,xc:0,ycs:ycs.length?ycs:[1],kind:'line',x:Math.max(20,Math.min(W-w-20,tb.x)),y,w,h});
 }
 function openChart(pe,item){
+  if(exOn()){toast('Diagramme sind im Klausur-Modus aus');return}
   commitText();const c=JSON.parse(JSON.stringify(item)),pg=getPage(pe.pid);
   const pn=v=>{const t=String(v).trim().replace(',','.');return t===''||!isFinite(+t)?null:+t};
   const ni=(id,v,ph)=>`<input type="text" inputmode="decimal" id="${id}" value="${v==null?'':esc(fmtIn(v))}" placeholder="${ph}">`;
@@ -1162,7 +1324,9 @@ function openChart(pe,item){
     const cv=$('#cpv');if(!cv)return;const box=cv.parentNode.clientWidth-20,k=Math.min(box/c.w,260/c.h),dpr=Math.min(devicePixelRatio||1,2);
     cv.style.width=c.w*k+'px';cv.style.height=c.h*k+'px';cv.width=Math.round(c.w*k*dpr);cv.height=Math.round(c.h*k*dpr);
     const x=cv.getContext('2d');x.setTransform(k*dpr,0,0,k*dpr,0,0);drawPg=getPage(pe.pid);drawChart(x,{...c,x:0,y:0});drawPg=null;
+    const j=JSON.stringify(c);if(j!==lastJ){lastJ=j;liveChg(pe.pid)}
   }
+  let lastJ=JSON.stringify(c);edDraft=()=>{const p=getPage(pe.pid);return p.s.includes(item)?{pid:pe.pid,s:p.s.map(x=>x===item?c:x)}:null};
   function form(){
     card.querySelectorAll('.segc button').forEach(b=>b.classList.toggle('on',b.dataset.v===c.mode));
     const cf=$('#cf');
@@ -1194,7 +1358,7 @@ function openChart(pe,item){
     form();
   }
   onClose=()=>{
-    const pg2=getPage(pe.pid),i=pg2.s.indexOf(item);if(i<0)return;if(JSON.stringify(c)===JSON.stringify(item))return;
+    edDraft=null;const pg2=getPage(pe.pid),i=pg2.s.indexOf(item);if(i<0)return;if(JSON.stringify(c)===JSON.stringify(item))return;
     const before=pg2.s.slice(),s2=pg2.s.slice();s2[i]=c;pg2.s=s2;
     if(sel&&sel.items.includes(item)){sel.items=sel.items.map(x=>x===item?c:x);sel.box=padBox(union(sel.items))}
     commitUndo(pe.pid,before);redraw(pe);
@@ -1207,14 +1371,14 @@ function textAt(pe,q){
   const pg=getPage(pe.pid);let item=null;
   for(let i=pg.s.length-1;i>=0;i--){const it=pg.s[i];if(it.t!=='tbl'&&it.t!=='chart'&&it.t!=='audio')continue;const b=bbox(it);if(q[0]>=b[0]&&q[0]<=b[2]&&q[1]>=b[1]&&q[1]<=b[3]){it.t==='tbl'?openTable(pe,it):it.t==='chart'?openChart(pe,it):playAudio(it);return}}
   for(let i=pg.s.length-1;i>=0;i--){const it=pg.s[i];if(it.t!=='text')continue;const b=bbox(it);if(q[0]>=b[0]-6&&q[0]<=b[2]+6&&q[1]>=b[1]-6&&q[1]<=b[3]+6){item=it;break}}
-  const f=item?item.f||'sans':tfont,seed=item?item.seed:(Math.random()*1e9)>>>0,sz=item?item.sz:WID.text[wi.text],c=item?item.c:color.text,x0=item?item.x:q[0],y0=item?item.y:Math.max(0,q[1]-sz*.6);
+  const f=item?item.f||'sans':(ext('hand')?tfont:'sans'),seed=item?item.seed:(Math.random()*1e9)>>>0,sz=item?item.sz:WID.text[wi.text],c=item?item.c:color.text,x0=item?item.x:q[0],y0=item?item.y:Math.max(0,q[1]-sz*.6);
   const sc=parseFloat(pe.cv.style.width)/W,ta=document.createElement('textarea');
   ta.className='tin';ta.rows=1;ta.setAttribute('aria-label','Text');
   Object.assign(ta.style,{left:x0*sc+'px',top:y0*sc+'px',fontSize:sz*FONTS[f][3]*sc+'px',lineHeight:(sz*1.25*sc)+'px',fontFamily:FONTS[f][2],fontWeight:FONTS[f][1],color:c});
   ta.value=item?item.txt:'';pe.cv.parentNode.appendChild(ta);
   editing={pe,item,ta,x:x0,y:y0,sz,c,f,seed};
   const fit=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';mctx.font=fontOf(f,sz*sc);let w=0;for(const l of ta.value.split('\n'))w=Math.max(w,mctx.measureText(l).width);ta.style.width=Math.max(140,w+24)+'px'};
-  ta.addEventListener('input',fit);ta.addEventListener('blur',commitText);ta.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();ta.blur()}});
+  ta.addEventListener('input',()=>{fit();liveChg(pe.pid)});ta.addEventListener('blur',commitText);ta.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();ta.blur()}});
   fit();redraw(pe);ta.focus();
 }
 function commitText(){
@@ -1292,17 +1456,22 @@ function recognize(d){
 }
 function sched(d){if(d.raf)return;d.raf=requestAnimationFrame(()=>{d.raf=0;if(drawing!==d)return;if(d.mode==='move'||d.mode==='scale'||d.dirtyB){d.dirtyB=false;renderBase(d.pe)}compose(d.pe,d.mode==='ink'?(d.pred&&d.pred.length&&!d.straight?{...d.s,pts:d.s.pts.concat(d.pred)}:d.s):null)})}
 function abortDraw(){const d=drawing;if(!d)return;drawing=null;clearTimeout(d.holdT);d.pg.s=d.before;if(d.mode==='move'||d.mode==='scale'){sel=null;hideSelBar()}redraw(d.pe)}
+function cancelGesture(){const g=gest;if(!g)return;gest=null;for(const id of tp.keys())ign.add(id);tp.clear();
+  if(g.type==='pinch'&&zoom!==g.z0){setZoomCss(g.z0);layout()}
+  pagesEl.scrollTop=g.st;pagesEl.scrollLeft=g.sl;if(hz)pagesEl.classList.remove('nosnap')}
 function beginGesture(e){
   if(tp.size>=2){const [a,b]=[...tp.entries()],r=pagesEl.getBoundingClientRect(),mx=(a[1].x+b[1].x)/2-r.left,my=(a[1].y+b[1].y)/2-r.top;
     gest={type:'pinch',ids:[a[0],b[0]],d0:Math.hypot(a[1].x-b[1].x,a[1].y-b[1].y)||1,z0:zoom,px:pagesEl.scrollLeft+mx,py:pagesEl.scrollTop+my,sl:pagesEl.scrollLeft}}
   else gest={type:'pan',id:e.pointerId,x:e.clientX,y:e.clientY,st:pagesEl.scrollTop,sl:pagesEl.scrollLeft};
-  gest.i0=curIdx;if(hz)pagesEl.classList.add('nosnap');
+  gest.st=gest.st??pagesEl.scrollTop;gest.touch=e.pointerType==='touch';gest.i0=curIdx;if(hz)pagesEl.classList.add('nosnap');
 }
 pagesEl.addEventListener('pointerdown',e=>{
   const cv=e.target.closest('canvas');if(!cv)return;
   e.preventDefault();
   if(editing){commitText();if(tool==='text')return}
   if(e.pointerType==='pen'&&!penSeen){penSeen=true;penOnly=true;toast('Stift erkannt – Finger blättert und zoomt jetzt')}
+  if(e.pointerType==='touch'&&penOnly&&((drawing&&drawing.ptype==='pen')||performance.now()-penUpT<350)){ign.add(e.pointerId);return}
+  if(e.pointerType==='pen'&&tool!=='hand'){if(gest&&gest.touch)cancelGesture();if(drawing&&drawing.ptype==='touch'){ign.add(drawing.id);abortDraw()}}
   const peI=pageEls.find(p=>p.cv===cv);
   if(inst&&!pres&&peI&&peI.live&&peI.pid===inst.pid&&!drawing&&!gest){
     if(e.pointerType==='touch'&&instDrag&&instDrag.ptype==='touch'&&!instRot){tp.set(e.pointerId,{x:e.clientX,y:e.clientY});const A=tp.get(instDrag.id),B=tp.get(e.pointerId);
@@ -1337,8 +1506,10 @@ pagesEl.addEventListener('pointerdown',e=>{
   d.mode='ink';d.s={t:tool,c:color[tool],w:WID[tool][wi[tool]],pts:[q]};drawing=d;
   sched(d);
 });
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest||!e.target.closest('.card'))e.preventDefault()},{passive:false}));
 const MOVE_EV='onpointerrawupdate' in window?'pointerrawupdate':'pointermove';
 pagesEl.addEventListener(MOVE_EV,e=>{
+  if(ign.has(e.pointerId))return;
   if(tp.has(e.pointerId))tp.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(instRot&&instRot.ids.includes(e.pointerId)){const A=tp.get(instRot.ids[0]),B=tp.get(instRot.ids[1]);if(A&&B&&inst){const r0=instRot.r,P=c=>[(c.x-r0.left)*W/r0.width,(c.y-r0.top)*H/r0.height],pa=P(A),pb=P(B);
     inst.a=snapA(instRot.a0+Math.atan2(pb[1]-pa[1],pb[0]-pa[0])-instRot.ang0);inst.x=instRot.x0+(pa[0]+pb[0])/2-instRot.mid0[0];inst.y=instRot.y0+(pa[1]+pb[1])/2-instRot.mid0[1];instChanged()}return}
@@ -1391,7 +1562,8 @@ function hzSettle(g){
   clearTimeout(hzSettle.t);hzSettle.t=setTimeout(()=>{if(!gest&&zoom<=1.05)pagesEl.classList.remove('nosnap');onScroll()},450);
 }
 function endPtr(e){
-  tp.delete(e.pointerId);
+  tp.delete(e.pointerId);if(ign.delete(e.pointerId))return;
+  if(e.pointerType==='pen')penUpT=performance.now();
   if(instRot&&instRot.ids.includes(e.pointerId)){instRot=null;return}
   if(instDrag&&instDrag.id===e.pointerId){instDrag=null;return}
   if(gest){
@@ -1440,7 +1612,8 @@ $('#menu').onclick=()=>{
   <button class="li" data-a="mk">${ico('star')}${pg.mark?'Lesezeichen entfernen':'Lesezeichen setzen'}</button>
   <button class="li" data-a="exp">${ico('share')}Exportieren …</button>
   <button class="li" data-a="dir">${ico(hz?'down':'right')}${hz?'Nach unten blättern':'Seitlich blättern'}</button>
-  <button class="li" data-a="pres">${ico('present')}Präsentieren</button>${window.__pwa?`<button class="li" data-a="key">${ico('pencil')}KI-Schlüssel</button>`:''}
+  ${ext('pres')?`<button class="li" data-a="pres">${ico('present')}Präsentieren</button>`:''}<button class="li" data-a="set">${ico('more')}Einstellungen</button>${window.__pwa?`<button class="li" data-a="key">${ico('pencil')}KI-Schlüssel</button>`:''}
+  <button class="li" data-a="exam">${ico('clock')}${exOn()?'Klausur-Modus beenden':'Klausur-Modus starten'}</button>
   <button class="li" data-a="ren">${ico('pencil')}Notizbuch umbenennen</button>
   <button class="li red" data-a="del"${cur.pages.length<2?' disabled style="opacity:.4"':''}>${ico('trash')}Seite löschen</button></div>`,(a,b)=>{
     if(a==='paper'){const old=pg.paper;if(old!==b.dataset.v){pg.paper=b.dataset.v;commitUndo(pid,pg.s,old)}redrawPid(pid);card.querySelectorAll('.pp').forEach(e=>e.classList.toggle('on',e===b))}
@@ -1450,9 +1623,11 @@ $('#menu').onclick=()=>{
       closeSheet();if(a2==='nb')exportPDF(cur.pages,cur.title);if(a2==='pg')exportPDF([pid],cur.title+' – Seite '+(cur.pages.indexOf(pid)+1));if(a2==='png')exportPage(pid)});
     if(a==='mk'){pg.mark=!pg.mark;touch(pid);closeSheet();onScroll();toast(pg.mark?'Lesezeichen gesetzt':'Lesezeichen entfernt')}
     if(a==='dir'){const at=curIdx;hz=!hz;LS.set('gn-dir',hz?'hz':'v');closeSheet();buildPages();goNow(at);toast(hz?'Seitlich blättern':'Nach unten blättern')}
-    if(a==='pres')startPres();
+    if(a==='pres'&&ext('pres'))startPres();
+    if(a==='set'){closeSheet();settingsDlg()}
     if(a==='key'){closeSheet();keyDlg()}
     if(a==='ren'){closeSheet();nbMenu(cur.id)}
+    if(a==='exam'){closeSheet();exOn()?examEndDlg():examStartDlg()}
     if(a==='del'&&cur.pages.length>1){closeSheet();const at=curIdx;structUndo();cur.pages=cur.pages.filter(p=>p!==pid);dropPage(pid);cur.u=Date.now();idxChanged();buildPages();goTo(Math.min(at,cur.pages.length-1));toast('Seite gelöscht – mit ↶ rückgängig machen')}
   });
 };
@@ -1669,7 +1844,7 @@ let sampler=null;
 const aiReady=()=>true;
 async function aiJSON(prompt,img,signal){
   if(window.__mockAI)return window.__mockAI(prompt);
-  const key=LS.get('gn-apikey');if(!key)throw{code:'bad_key'};
+  const key=LS.get('gn-apikey');if(!key)throw{code:'no_key'};
   const b64=await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(img)});
   let r;
   try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
@@ -1677,7 +1852,7 @@ async function aiJSON(prompt,img,signal){
   catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'};throw{code:'network'}}
   const j=await r.json().catch(()=>null);
   if(!r.ok){const m=(j&&j.error&&j.error.message)||'';throw{code:r.status===401||r.status===403?'bad_key':r.status===429||r.status===529?'rate_limited':/credit|balance|billing/i.test(m)?'no_credit':'upstream_error',message:m}}
-  return parseJSONloose(((j&&j.content)||[]).filter(c=>c.type==='text').map(c=>c.text).join(''));
+  const out=parseJSONloose(((j&&j.content)||[]).filter(c=>c.type==='text').map(c=>c.text).join(''));if(out&&typeof out==='object'&&j.usage)out.__usage={input_tokens:+j.usage.input_tokens||0,output_tokens:+j.usage.output_tokens||0};return out;
 }
 function parseJSONloose(t){t=String(t||'').trim();try{return JSON.parse(t)}catch(e){}const m=/```(?:json)?\s*([\s\S]*?)```/.exec(t);if(m){try{return JSON.parse(m[1])}catch(e){}}const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}throw{code:'invalid_json'}}
 function aiPrompt(pg){return`Du hilfst einer Schülerin oder einem Schüler, Übungsaufgaben selbst zu lösen. Auf dem Bild ist eine Seite mit Aufgaben (zum Beispiel ein Arbeitsblatt).${pg.ptxt?`\n\nText der Seite aus der PDF (hilft beim Lesen):\n"""${pg.ptxt.slice(0,6000)}"""`:''}
@@ -1691,24 +1866,51 @@ Regeln:
 - Formelsprache wie deutsches Excel: beginnt mit "=", Bezüge wie B2, $B$2, Bereiche B2:B5, Argumente mit ";" getrennt, Dezimalkomma, Potenz mit ^. Erlaubte Funktionen: SUMME, MITTELWERT, MIN, MAX, ANZAHL, ANZAHL2, PRODUKT, SUMMENPRODUKT, RUNDEN, ABRUNDEN, AUFRUNDEN, WURZEL, POTENZ, ABS, WENN, UND, ODER, REST, GANZZAHL, MEDIAN, STABW, LN, LOG, EXP, PI(). Formeln dürfen andere gesuchte Zellen verwenden.
 - Höchstens 6 Spalten und 20 Zeilen pro Tabelle, Spalte A für Beschriftungen, "spaltenbreite" zwischen 120 und 300 (alle Spalten zusammen höchstens 900).
 - Ist eine Angabe mehrdeutig, nimm die übliche Schulbuch-Lesart und erwähne das kurz in "hinweis".
+- Gib in "quellen" für JEDE eingetragene Zahl die Stelle auf dem Bild an, an der sie steht: [links, oben, rechts, unten] als Anteile von Bildbreite und Bildhöhe (0 bis 1). So kann die Person jeden Wert mit dem Blatt vergleichen.
+- "runden": auf wie viele Nachkommastellen die Aufgabe rundet (meist 2; bei Geldbeträgen 2; steht nichts da, 2).
+- Ist die Seite so unscharf, dunkel oder abgeschnitten, dass du Zahlen nicht sicher lesen kannst, setze "unlesbar": true und lege keine Tabellen an.
 
 Antworte nur mit JSON in genau dieser Form:
-{"tabellen":[{"aufgabe":"1","titel":"Gewinnverteilung nach Kapitalanteilen","spalten":3,"zeilen":6,"spaltenbreite":220,"zellen":{"A1":"Gesellschafter","B1":"Einlage","C1":"Gewinnanteil","A2":"A","B2":"22500"},"pruefen":{"C2":{"formel":"=B2/SUMME(B2:B4)*B6","tipp":"Welcher Anteil vom Gesamtkapital gehört A?"}}}],"hinweis":""}`}
-function aiErr(e){const c=e&&e.code;toast({not_granted:'Du hast Claude für diese Seite nicht erlaubt.',images_unavailable:'Hier kann die Seite keine Bilder an Claude schicken.',rate_limited:'Gerade zu viele Anfragen – versuch es gleich nochmal.',invalid_json:'Claude hat keine lesbaren Tabellen geliefert – bitte nochmal versuchen.',refused:'Claude hat die Anfrage abgelehnt.',bad_key:'Der KI-Schlüssel ist ungültig – unter „Mehr“ prüfen.',no_credit:'Kein Guthaben mehr auf dem Anthropic-Konto.',network:'Keine Verbindung – Internet prüfen.',sampling_disabled:'Claude ist für dein Konto hier nicht verfügbar.'}[c]||'Hat nicht geklappt – bitte nochmal versuchen.')}
+{"tabellen":[{"aufgabe":"1","titel":"Gewinnverteilung nach Kapitalanteilen","spalten":3,"zeilen":6,"spaltenbreite":220,"zellen":{"A1":"Gesellschafter","B1":"Einlage","C1":"Gewinnanteil","A2":"A","B2":"22500"},"pruefen":{"C2":{"formel":"=B2/SUMME(B2:B4)*B6","tipp":"Welcher Anteil vom Gesamtkapital gehört A?"}},"quellen":{"B2":[0.42,0.31,0.5,0.34]},"runden":2}],"hinweis":"","unlesbar":false}`}
+function aiFail(title,msg,extra){sheet(`<h3>${esc(title)}</h3><p class="hint">${esc(msg)}</p><div class="acts">${extra||''}<button class="btn" data-a="x">OK</button></div>`,a=>{closeSheet();if(a==='key')keyDlg()})}
+function aiErr(e){const c=e&&e.code;
+  const M={not_granted:['Nicht erlaubt','Du hast Claude für diese Seite nicht erlaubt.'],images_unavailable:['Bilder nicht möglich','Hier kann die Seite keine Bilder an Claude schicken.'],
+    rate_limited:['Gerade ausgelastet','Gerade zu viele Anfragen – versuch es gleich nochmal.'],invalid_json:['Antwort nicht lesbar','Claude hat keine lesbaren Tabellen geliefert – bitte nochmal versuchen.'],refused:['Abgelehnt','Claude hat die Anfrage abgelehnt.'],
+    bad_key:['API-Schlüssel ungültig','Der KI-Schlüssel ist ungültig oder abgelaufen. Prüf ihn unter „Mehr“ → „KI-Schlüssel“ oder erstelle in der Anthropic-Konsole einen neuen.'],
+    no_key:['Kein API-Schlüssel','Für das Lesen von Arbeitsblättern braucht die App einen eigenen API-Schlüssel von Anthropic.'],
+    no_credit:['Kein Guthaben','Auf deinem Anthropic-Konto ist kein Guthaben mehr. Lade es in der Anthropic-Konsole auf.'],
+    network:['Keine Verbindung','Claude ist nicht erreichbar. Prüf deine Internetverbindung (WLAN/Mobilfunk) und versuch es nochmal.'],offline:['Kein Internet','Dein Gerät ist gerade offline. Zum Lesen von Arbeitsblättern braucht die App Internet – alles andere geht auch offline.'],
+    sampling_disabled:['Nicht verfügbar','Claude ist für dein Konto hier nicht verfügbar.']}[c]||['Hat nicht geklappt','Etwas ist schiefgegangen – bitte nochmal versuchen.'+(e&&e.message?' ('+String(e.message).slice(0,120)+')':'')];
+  aiFail(M[0],M[1],c==='bad_key'||c==='no_key'?'<button class="btn ghost" data-a="key">Schlüssel eingeben</button>':'')}
+const AIPRICE={in:2,out:10,model:'Claude Sonnet 5.5',stand:'Nov. 2026'};
+function aiCost(promptLen,w,h,outT){const tin=Math.round(promptLen/3.2)+Math.round(Math.min(w*h,1.15e6)/750)+50;return(tin*AIPRICE.in+outT*AIPRICE.out)/1e6}
+const usCent=v=>v<.01?'unter 1 US-Cent':(v*100).toFixed(1).replace('.',',')+' US-Cent';
 async function makeTables(){
-  if(!cur)return;const pid=cur.pages[curIdx],pg=getPage(pid);
+  if(!cur||exOn())return;const pid=cur.pages[curIdx],pg=getPage(pid);
+  if(!pg.s.length&&!pg.bg){aiFail('Nichts zum Lesen','Auf dieser Seite ist noch kein Arbeitsblatt. Scanne zuerst eins (+ → Arbeitsblatt scannen) oder öffne ein PDF – dann hier nochmal tippen.');return}
   if(window.__pwa&&!LS.get('gn-apikey')&&!window.__mockAI){keyDlg(makeTables);return}
-  if(!aiReady()){toast('Diese Funktion ist hier nicht verfügbar');return}
+  if(!aiReady()){aiFail('Nicht verfügbar','Diese Funktion ist hier nicht verfügbar.');return}
+  if(navigator.onLine===false&&!window.__mockAI){aiErr({code:'offline'});return}
+  await awaitImgs([pid]);const c=renderThumb(pid,1400),prompt=aiPrompt(pg);
+  if(window.__pwa){const lo=aiCost(prompt.length,c.width,c.height,1500),hi=aiCost(prompt.length,c.width,c.height,5000);
+    sheet(`<h3>Seite an Claude schicken?</h3><p class="hint">Claude liest die Seite und schlägt Tabellen vor. Du siehst danach jeden gelesenen Wert neben dem Ausschnitt vom Blatt und kannst ihn korrigieren.</p>
+    <p class="hint"><b>Geschätzte Kosten:</b> ca. ${usCent(lo)} bis ${usCent(hi)} von deinem Anthropic-Guthaben (${AIPRICE.model}: ${AIPRICE.in} $ pro Mio. Eingabe-Tokens, ${AIPRICE.out} $ pro Mio. Ausgabe-Tokens, Stand ${AIPRICE.stand}).</p>
+    <div class="acts"><button class="btn ghost" data-a="x">Abbrechen</button><button class="btn" data-a="go">Senden</button></div>`,a=>{if(a==='go')aiRun(pg,c,prompt);else closeSheet()});return}
+  aiRun(pg,c,prompt);
+}
+async function aiRun(pg,c,prompt){
   const ctl=new AbortController();
   sheet(`<h3>Aufgaben werden gelesen …</h3><p class="hint">Claude liest die Seite und legt passende Tabellen an. Das dauert meist 20–60 Sekunden.</p><div class="bar2"><i class="indet"></i></div><div class="acts"><button class="btn ghost" data-a="x">Abbrechen</button></div>`,a=>{if(a==='x')closeSheet()});
   onClose=()=>ctl.abort();
   try{
-    await awaitImgs([pid]);const c=renderThumb(pid,1400),img=await new Promise(res=>c.toBlob(res,'image/jpeg',.85));
-    const data=await aiJSON(aiPrompt(pg),img,ctl.signal);if(ctl.signal.aborted)return;
-    onClose=null;closeSheet();applyTables(data);
+    const img=await new Promise(res=>c.toBlob(res,'image/jpeg',.85));
+    const data=await aiJSON(prompt,img,ctl.signal);if(ctl.signal.aborted)return;
+    onClose=null;closeSheet();
+    if(data&&data.unlesbar===true){aiFail('Seite nicht lesbar','Claude konnte die Zahlen auf dieser Seite nicht sicher lesen. Scanne das Blatt nochmal – möglichst gerade, hell und scharf, das ganze Blatt im Bild.');return}
+    applyTables(data,c);
   }catch(e){if(ctl.signal.aborted||(e&&e.code==='cancelled'))return;onClose=null;closeSheet();aiErr(e)}
 }
-function applyTables(data){
+function applyTables(data,srcCv){
   const ci=(v,a,b,d)=>{v=parseInt(v,10);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d};
   const list=Array.isArray(data&&data.tabellen)?data.tabellen.slice(0,8):[],note=data&&typeof data.hinweis==='string'?data.hinweis.slice(0,400):'';
   const blocks=[];
@@ -1718,10 +1920,40 @@ function applyTables(data){
     if(t.zellen&&typeof t.zellen==='object')for(const k in t.zellen){const K=String(k).toUpperCase();if(!/^[A-Z]\d{1,3}$/.test(K)||!inside(K))continue;const v=String(t.zellen[k]??'').slice(0,200);if(v.trim()&&!v.trim().startsWith('='))cells[K]=v}
     if(t.pruefen&&typeof t.pruefen==='object')for(const k in t.pruefen){const K=String(k).toUpperCase(),o=t.pruefen[k];if(!/^[A-Z]\d{1,3}$/.test(K)||!inside(K)||!o||typeof o!=='object')continue;let f=String(o.formel??o.f??'').trim();if(!f)continue;if(!f.startsWith('='))f='='+f;try{astOf(f.slice(1))}catch(e){continue}delete cells[K];chk[K]={f:f.slice(0,400),h:String(o.tipp??o.h??'').slice(0,300)}}
     if(!Object.keys(cells).length&&!Object.keys(chk).length)continue;
-    const nr=String(t.aufgabe??'').slice(0,10).trim(),ti=String(t.titel??'').slice(0,60).trim();
-    blocks.push({title:(nr?'Aufgabe '+nr:'Aufgabe')+(ti?' – '+ti:''),tb:{t:'tbl',id:rid(),x:0,y:0,cols,rows,cw,rh:44,sz:22,f:'sans',hd:true,h1:true,seed:(Math.random()*1e9)>>>0,cells,chk,res:{}}});
+    const nr=String(t.aufgabe??'').slice(0,10).trim(),ti=String(t.titel??'').slice(0,60).trim(),src={};
+    if(t.quellen&&typeof t.quellen==='object')for(const k in t.quellen){const K=String(k).toUpperCase(),q=t.quellen[k];if(cells[K]!==undefined&&Array.isArray(q)&&q.length===4&&q.every(v=>Number.isFinite(+v))){const [a,b2,c2,d2]=q.map(v=>Math.max(0,Math.min(1,+v)));if(c2>a&&d2>b2)src[K]=[a,b2,c2,d2]}}
+    const tb={t:'tbl',id:rid(),x:0,y:0,cols,rows,cw,rh:44,sz:22,f:'sans',hd:true,h1:true,seed:(Math.random()*1e9)>>>0,cells,chk,res:{}};
+    const rd=parseInt(t.runden,10);if(rd>=0&&rd<=4)tb.dec=rd;
+    blocks.push({title:(nr?'Aufgabe '+nr:'Aufgabe')+(ti?' – '+ti:''),tb,src});
   }
   if(!blocks.length){sheet(`<h3>Keine Tabellen nötig</h3><p class="hint">Auf dieser Seite hat Claude keine Aufgabe gefunden, bei der eine Tabelle beim Rechnen hilft.${note?' '+esc(note):''}</p><div class="acts"><button class="btn" data-a="x">OK</button></div>`,()=>closeSheet());return}
+  reviewTables(blocks,note,srcCv,data&&data.__usage);
+}
+function reviewTables(blocks,note,srcCv,usage){
+  const isVal=v=>/\d/.test(v);
+  const lab=(tb,K)=>{const c=K.charCodeAt(0)-65,r=+K.slice(1);const a=c>0?tb.cells['A'+r]:'',h=r>1?tb.cells[CN(c)+'1']:'';return[a,h].filter(x=>x&&!isVal(x)).join(' · ')};
+  const cost=usage&&window.__pwa?(usage.input_tokens*AIPRICE.in+usage.output_tokens*AIPRICE.out)/1e6:null;
+  const html=blocks.map((b,i)=>{const ks=Object.keys(b.tb.cells).filter(k=>isVal(b.tb.cells[k])).sort((p,q)=>(+p.slice(1)-+q.slice(1))||p.charCodeAt(0)-q.charCodeAt(0));
+    return`<div class="rvt"><label class="rvh"><input type="checkbox" data-inc="${i}" checked><b>${esc(b.title)}</b></label>${ks.length?ks.map(k=>`<div class="rvr"><canvas data-crop="${i}:${k}" width="10" height="10"></canvas><div class="rvi"><small>${k}${lab(b.tb,k)?' · '+esc(lab(b.tb,k)):''}</small><input type="text" inputmode="decimal" data-v="${i}:${k}" value="${esc(b.tb.cells[k])}" aria-label="Wert ${k}"></div></div>`).join(''):'<p class="hint">Keine Zahlen eingetragen.</p>'}</div>`}).join('');
+  sheet(`<div class="tbh"><h3 style="margin:0">Gelesene Werte prüfen</h3><button class="btn ghost" data-a="x">Abbrechen</button></div>
+  <p class="hint">Vergleiche jeden Wert mit dem Ausschnitt vom Blatt und korrigiere ihn, wenn Claude sich verlesen hat. Tabellen ohne Haken werden nicht angelegt.${cost!=null?` Diese Abfrage hat ca. ${usCent(cost)} gekostet.`:''}</p>${note?`<p class="hint"><b>Hinweis:</b> ${esc(note)}</p>`:''}
+  <div class="rvl">${html}</div><div class="acts"><button class="btn ghost" data-a="x">Abbrechen</button><button class="btn" data-a="ok">Tabellen erstellen</button></div>`,a=>{
+    if(a==='x')return closeSheet();
+    if(a!=='ok')return;
+    card.querySelectorAll('[data-v]').forEach(inp=>{const [i,k]=inp.dataset.v.split(':'),v=inp.value.trim().slice(0,200),tb=blocks[+i].tb;if(v)tb.cells[k]=v;else delete tb.cells[k]});
+    const use=blocks.filter((b,i)=>{const cb=card.querySelector(`[data-inc="${i}"]`);return!cb||cb.checked});
+    if(!use.length){toast('Keine Tabelle ausgewählt');return}
+    closeSheet();insertTables(use,note);
+  });
+  card.classList.add('wide');
+  card.querySelectorAll('[data-crop]').forEach(cv=>{const [i,k]=cv.dataset.crop.split(':'),bx=blocks[+i].src[k],dpr=Math.min(devicePixelRatio||1,2),cw=220,ch=64;
+    cv.width=cw*dpr;cv.height=ch*dpr;cv.style.width=cw+'px';cv.style.height=ch+'px';const x=cv.getContext('2d');x.fillStyle='#f4f1ea';x.fillRect(0,0,cv.width,cv.height);
+    if(!bx||!srcCv){x.fillStyle='#8a7d6b';x.font=`${12*dpr}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('keine Stelle angegeben',cv.width/2,cv.height/2);return}
+    const W0=srcCv.width,H0=srcCv.height;let [a,b,c,d]=[bx[0]*W0,bx[1]*H0,bx[2]*W0,bx[3]*H0];const pw=Math.max(70,(c-a)*1.1),ph=Math.max(14,(d-b)*.6);a-=pw;c+=pw;b-=ph;d+=ph;
+    const k2=Math.min(cv.width/(c-a),cv.height/(d-b)),dw=(c-a)*k2,dh=(d-b)*k2;x.drawImage(srcCv,a,b,c-a,d-b,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);
+    x.strokeStyle='#e5484d';x.lineWidth=2*dpr;x.strokeRect((cv.width-dw)/2+pw*k2,(cv.height-dh)/2+ph*k2,(bx[2]-bx[0])*W0*k2,(bx[3]-bx[1])*H0*k2)});
+}
+function insertTables(blocks,note){
   structUndo();let at=curIdx+1,pg=null,y=0;const first=at,made=[];
   const newPage=()=>{const pid=rid();pg={paper:'blank',bg:'',ptxt:'',mark:false,u:Date.now(),s:[]};pages.set(pid,pg);cur.pages.splice(at,0,pid);made.push(pid);at++;y=60};
   newPage();
@@ -1732,7 +1964,7 @@ function applyTables(data){
     b.tb.x=(W-d.w)/2;b.tb.y=y+50;pg.s.push(b.tb);y=b.tb.y+d.h+56;
   }
   made.forEach(touch);buildPages();goNow(first);
-  sheet(`<h3>${blocks.length} ${blocks.length===1?'Tabelle':'Tabellen'} erstellt</h3><p class="hint">Die gegebenen Werte sind eingetragen. Die gelben Felder rechnest du selbst – dann die Tabelle mit dem Text-Werkzeug antippen und „Prüfen“. Vergleiche die Werte kurz mit dem Blatt: Claude kann sich verlesen.</p>${note?`<p class="hint"><b>Hinweis:</b> ${esc(note)}</p>`:''}<div class="acts"><button class="btn" data-a="x">Los geht's</button></div>`,()=>closeSheet());
+  sheet(`<h3>${blocks.length} ${blocks.length===1?'Tabelle':'Tabellen'} erstellt</h3><p class="hint">Die gelben Felder rechnest du selbst – dann die Tabelle mit dem Text-Werkzeug antippen und „Prüfen“.</p><div class="acts"><button class="btn" data-a="x">Los geht's</button></div>`,()=>closeSheet());
 }
 function keyDlg(then){
   const k=LS.get('gn-apikey')||'';
@@ -1764,7 +1996,7 @@ $('#pPrev').innerHTML=ico('up');$('#pNext').innerHTML=ico('down');
 $('#pPrev').onclick=()=>goNow(curIdx-1);$('#pNext').onclick=()=>goNow(curIdx+1);$('#pEnd').onclick=endPres;
 
 /* ---------- audio ---------- */
-const canRec=()=>!!(window.__pwa&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const canRec=()=>!!(ext('audio')&&window.__pwa&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 async function storeBlob(b){try{const id='a'+rid()+rid();await IDB.tx('img','readwrite',st=>st.put(b,id));imgURL.set(id,URL.createObjectURL(b));return id}catch(e){return null}}
 let rec=null,player=null,playing=null;
 async function startRec(){
@@ -1789,7 +2021,7 @@ function playAudio(it){
 }
 
 /* ---------- backup ---------- */
-function refIds(){const ids=new Set();for(const [k,v] of mem){if(!k.startsWith('gn-p-'))continue;try{const o=JSON.parse(v);if(o.bg)ids.add(o.bg);for(const it of o.s||[])if(it.t==='img'||it.t==='audio')ids.add(it.src)}catch(e){}}for(const p of pages.values()){if(p.bg)ids.add(p.bg);for(const it of p.s)if(it.t==='img'||it.t==='audio')ids.add(it.src)}return ids}
+function refIds(){const ids=new Set();for(const [k,v] of mem){if(!k.startsWith('gn-p-'))continue;try{const o=JSON.parse(v);if(o.bg)ids.add(o.bg);for(const it of o.s||[])if(it.t==='img'||it.t==='audio')ids.add(it.src)}catch(e){}}for(const p of pages.values()){if(p.bg)ids.add(p.bg);for(const it of p.s)if(it.t==='img'||it.t==='audio')ids.add(it.src)}for(const bl of getBlocks())for(const it of bl.s)if(it&&it.t==='img'&&it.src)ids.add(it.src);return ids}
 async function gcImages(){try{const used=refIds(),del=[...imgURL.keys()].filter(k=>!used.has(k));if(del.length)await IDB.tx('img','readwrite',s=>{del.forEach(k=>s.delete(k))});del.forEach(k=>{URL.revokeObjectURL(imgURL.get(k));imgURL.delete(k)})}catch(e){}}
 const b2d=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(b)});
 $('#bkBtn').innerHTML=ico('copy')+'Sicherung';$('#bkBtn').title='Sicherung erstellen oder laden';
@@ -1805,7 +2037,7 @@ function bkCheck(){
 }
 async function backupExport(){
   flush();toast('Sicherung wird erstellt …');
-  const data={app:'notizbuch',v:1,index,pages:{},imgs:{}};
+  const data={app:'notizbuch',v:1,index,pages:{},imgs:{},blocks:getBlocks()};
   for(const [k,v] of mem)if(k.startsWith('gn-p-'))try{data.pages[k.slice(5)]=JSON.parse(v)}catch(e){}
   for(const id of refIds()){if(!imgURL.has(id))continue;try{const b=await IDB.tx('img','readonly',s=>s.get(id));if(b)data.imgs[id]=await b2d(b)}catch(e){}}
   const d=new Date(),name=`Notizbuch-Sicherung-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
@@ -1818,13 +2050,14 @@ $('#fBk').onchange=async e=>{
     const inc=sanitize(o.index),have=new Set(index.nbs.map(n=>n.id));let n=0;
     for(const [id,url] of Object.entries(o.imgs||{})){if(!okSrc(id)||typeof url!=='string'||!/^data:(image\/(png|jpeg|webp)|audio\/[a-z0-9.+-]+);base64,/.test(url))continue;const b=await (await fetch(url)).blob();await IDB.tx('img','readwrite',s=>s.put(b,id));if(!imgURL.has(id))imgURL.set(id,URL.createObjectURL(b))}
     for(const nb of inc.nbs){if(have.has(nb.id))continue;for(const pid of nb.pages){const p=o.pages&&o.pages[pid];if(p){const pg=dec(p);pages.set(pid,pg);dirty.add(pid)}}index.nbs.push(nb);n++}
-    idxChanged();flush();renderLib();toast(n?`${n} Notizbuch${n===1?'':'er'} geladen`:'Alles schon vorhanden');
+    let nb=0;if(Array.isArray(o.blocks)){const all=getBlocks(),hv=new Set(all.map(x=>x.id));for(const bl of o.blocks)if(bl&&okId(bl.id)&&Array.isArray(bl.s)&&!hv.has(bl.id)){all.push(bl);nb++}if(nb)putBlocks(all)}
+    idxChanged();flush();renderLib();toast((n?`${n} Notizbuch${n===1?'':'er'} geladen`:'Keine neuen Notizbücher')+(nb?` · ${nb} Baustein${nb===1?'':'e'}`:'')+(n||nb?'':' – alles schon vorhanden'));
   }catch(err){toast('Diese Datei ist keine gültige Sicherung')}
 };
 
 /* ---------- start + cloud ---------- */
 renderTools();renderLib();setSync(storeOk?'Auf diesem Gerät gespeichert · läuft offline':'Speicher nicht verfügbar – Notizen gehen beim Schließen verloren');
-gcImages();
+gcImages();if(!storeOk)saveFail('Der Gerätespeicher ist nicht verfügbar (privates Surfen?) – Notizen gehen beim Schließen verloren');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur)layout()});
 (async()=>{
   if(!window.claude||!window.claude.use)return;
